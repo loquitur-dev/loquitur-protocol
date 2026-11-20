@@ -11,9 +11,9 @@
       "sha256": "6f46b486284634fd086af629aee4f69cb486d6d72e2c4919c9b631599d4937f0"
     },
     {
-      "bytes": 8629,
+      "bytes": 9140,
       "path": "docs/change-proposals.md",
-      "sha256": "8b385923597ac3dccbde6ced97fdeb1e9a6a8dc8880d9cb212ff218a71231333"
+      "sha256": "ac83ca8718d8cb8d86c69bbc9f0cb08b58de4ef160ae42a15c448b8239bf309d"
     },
     {
       "bytes": 14178,
@@ -61,9 +61,9 @@
       "sha256": "40b55dbfae8279ccdb88d6b6e703f18af174da4772aa76251e4abd4dbc7201b1"
     },
     {
-      "bytes": 24014,
+      "bytes": 24279,
       "path": "docs/specification/reason-codes.md",
-      "sha256": "e46dcb373878cc43f644694abf3bb70c187d5ed9e5eca3a12fde7b1817622983"
+      "sha256": "d3da23ac20609f5c673e670fb3062b2bafb521e83e6c8db814f87f94e26cb832"
     },
     {
       "bytes": 10727,
@@ -101,14 +101,14 @@
       "sha256": "071e3bb6d07858f756db6f00d67af4d0a172bce7ebce87bc0aec5639c134db30"
     },
     {
-      "bytes": 25575,
+      "bytes": 25523,
       "path": "docs/specification/verdict-grounds.md",
-      "sha256": "a225b515a01490f12ac1353077c8a3bcffa707afa407d2e452415d5dd3f321f2"
+      "sha256": "98246d33ba0d1026c3c652fc44793c8e0bd9ea3c5645c2e9d7b510f4c049af3f"
     },
     {
-      "bytes": 11465,
+      "bytes": 12133,
       "path": "docs/specification/verification-checks.md",
-      "sha256": "a5e65a02d48f37b47de1c573667f912138eeb409a2e0b5b72092329d25a7e10d"
+      "sha256": "7d0b3e51ee9c2ee9ffa6fa982ccd3db51355e267fbde9fe5cc825d9df4a3b2f6"
     },
     {
       "bytes": 14583,

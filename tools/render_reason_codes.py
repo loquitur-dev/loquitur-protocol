@@ -197,13 +197,13 @@ def render(catalog: dict, meta: dict) -> str:
     for number, category in enumerate(CANONICAL_CATEGORY_ORDER, start=1):
         rows = by_category[category]
         if category in RESERVED_CATEGORIES:
-            lines.append(f"### {REGISTER_SECTION}.{number} `{category}` — reserved")
+            lines.append(f"### {REGISTER_SECTION}.{number} `{category}`: reserved")
             lines.append("")
             lines.append("The category name is reserved. It holds no code in this version (section 3).")
             lines.append("")
             continue
         lines.append(
-            f"### {REGISTER_SECTION}.{number} `{category}` — {len(rows)} " + ("code" if len(rows) == 1 else "codes")
+            f"### {REGISTER_SECTION}.{number} `{category}`: {len(rows)} " + ("code" if len(rows) == 1 else "codes")
         )
         lines.append("")
         lines.append("| Code | Severity |")

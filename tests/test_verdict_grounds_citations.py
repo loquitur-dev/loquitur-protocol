@@ -58,7 +58,7 @@ def _table() -> dict[str, tuple[list[tuple[str, str]], list[str]]]:
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
         if len(cells) != 3 or cells[0] == "Rule" or set(cells[0]) <= {"-"}:
             continue
-        refusals = re.findall(r"`([a-z_]+)`", cells[2]) if cells[2] != "—" else []
+        refusals = re.findall(r"`([a-z_]+)`", cells[2]) if cells[2] != "none" else []
         rows[cells[0]] = (citations(cells[1]), refusals)
     return rows
 

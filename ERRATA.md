@@ -97,3 +97,22 @@ These correct the text of release 0.1.0.
   does not produce a conforming anchor. The earlier sentence spoke of existing paths to be
   retired, which the specification does not name.
 - `threat-model.md` §4 and §7: em dashes in headings are replaced by a period or a colon.
+- `verification-checks.md` §3: `structure` to `authorization` are offline; offline,
+  `authorization` is decided against the trust registry the operator supplied, and a verifier
+  cannot tell an older, correctly signed copy from the current one (`threat-model.md` §16).
+  The earlier text called these checks "offline and complete".
+- `verification-checks.md` §2.2: `report-contract.md` §3.2 states the full condition for
+  `integrity`, which the description of the check did not.
+- `verification-checks.md` §4.2: offline verification examines a private bundle, optionally
+  with the inputs `report-contract.md` §1 lists. The earlier text spoke of a "disclosed
+  package", which no part defines.
+- `reason-codes.md` §3: a coordinated change updates the three schema enums, not two. A new
+  paragraph states that before the first publication `LCP-0001` and `LCP-0009` changed the set
+  of `loquitur.reason_codes.v1` without a new identifier, and that the rule binds every change
+  after release 0.1.0; `docs/change-proposals.md` records the exception of `LCP-0009`. The
+  description of `catalog_version` in the catalog schema is unchanged in this release.
+- `reason-codes.md` §5: "the guarantee" is now "the property".
+- `reason-codes.md` and `verdict-grounds.md`, notes on citations: the words "once that
+  repository is published" are removed.
+- `reason-codes.md` §2 and `verdict-grounds.md` §3 and §6: em dashes in headings are replaced by
+  a colon or a period, and an empty cell reads "none".
