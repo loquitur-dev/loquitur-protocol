@@ -50,7 +50,10 @@ verifier never hashes the digest again
 and `payload_schema` are opaque domain-separation tags. They are compared as bytes, they name no
 internet domain and claim nothing about who controls one, and their only job is to make the
 message of this construction differ from the message of every other. The `$id` of the published
-schemas are a separate matter and stay where they are.
+schemas are a separate matter and stay where they are. The domain prefixes of this protocol, whose
+bytes begin with `LOQUITUR` ([`threat-model.md`](threat-model.md) §14), these strings and the `$id`
+values of the schemas are fixed technical constants that identify formats: they are not a trademark
+claim, and they do not change if the project's name changes.
 
 The signature object MUST declare:
 

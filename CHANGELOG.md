@@ -132,6 +132,10 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   called them all "the published contract surface".
 - `tests/test_code_citation_notes.py`: the reason why a citation names no line no longer says
   that each repository carries one commit.
+- `signing-envelope-v2.md` §1 and `docs/specification/README.md` §3.1: the domain prefixes,
+  whose bytes begin with `LOQUITUR`, the domain-separation strings and the schema `$id` values
+  are fixed technical constants that identify formats; they are not a trademark claim and do
+  not change if the project's name changes.
 
 ### Added
 - `README.md`: a section "How this project is built", the same in the four repositories.

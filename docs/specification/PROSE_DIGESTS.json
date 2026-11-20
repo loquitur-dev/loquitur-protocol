@@ -16,9 +16,9 @@
       "sha256": "ac83ca8718d8cb8d86c69bbc9f0cb08b58de4ef160ae42a15c448b8239bf309d"
     },
     {
-      "bytes": 14178,
+      "bytes": 14429,
       "path": "docs/specification/README.md",
-      "sha256": "10363b63642070e86d6c7bfa3521cb1f6c05e002d4f1591cf9015fe85b71f50d"
+      "sha256": "808463f88a5fd598eb5f595aa2fe225fa169d11b2fc90bd9d32951b33e88acb1"
     },
     {
       "bytes": 7176,
@@ -81,9 +81,9 @@
       "sha256": "a9a6a20dfff041e411dfa68d45e22acb76956cd138e3f8b166f1d2281315b675"
     },
     {
-      "bytes": 3448,
+      "bytes": 3754,
       "path": "docs/specification/signing-envelope-v2.md",
-      "sha256": "b037ea83987506e4472973e834a8a5e183684bf6be22880db350c6314016d767"
+      "sha256": "e6151242201d8368a26b3c8fe11bfa00b3e4f41d3e9554b51f65b34b68273258"
     },
     {
       "bytes": 76354,
