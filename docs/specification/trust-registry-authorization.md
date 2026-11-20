@@ -261,7 +261,9 @@ before 9 and 10, before 11 and 12).** A revoked key behind a stale registry copy
 revoked (§4). A registry that is not in effect answers nothing about any key in it, whatever that
 key's own window says.
 
-**The key's window before its scope (11 and 12 before 13).**
+**The key's window before its scope (11 and 12 before 13).** A key outside its window answers
+nothing about its scope: the run stops at a question (`REVIEW`), and a scope that would also fail is
+not reached, as with the registry's window.
 
 **A window outside the evaluation time is a question, not a failure (rows 9 to 12).** No time
 attested to the signature exists in this version, so a verifier cannot tell a key used outside its

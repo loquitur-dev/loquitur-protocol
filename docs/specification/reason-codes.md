@@ -410,6 +410,12 @@ with no lenient or strict mode: it reports the member and the run yields `OFFLIN
 ([`bundle-objects.md`](bundle-objects.md) §1). A verifier's report cites no catalog code
 ([`report-contract.md`](report-contract.md) §5.1).
 
+Three pairs of codes describe nearly the same condition: `OFFLINE_MANIFEST_MISSING` and
+`COMPLETENESS_OFFLINE_MISSING_MANIFEST`, `OFFLINE_MATERIAL_MISSING` and
+`COMPLETENESS_OFFLINE_MATERIAL_MISSING`, `OFFLINE_CANONICAL_INPUT_MISSING` and
+`COMPLETENESS_OFFLINE_MISSING_CANONICAL_INPUT`. This version keeps each pair as two codes and
+states no difference between them.
+
 ## 9. Why `authorization` is a category of its own
 
 Narrated as an integrity failure, a revoked issuer key would tell the reader that the bundle
