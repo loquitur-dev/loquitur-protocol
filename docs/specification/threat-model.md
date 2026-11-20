@@ -969,8 +969,9 @@ loading, canonical bytes, signing messages, instants and member names. That is t
 testing, and its limits are stated here. The two implementations have one author, so a mistake they
 share is not found by comparing them; agreement shows that the text can be implemented the same way
 twice, not that it is right. A generated input exercises only what its generator can produce. The
-references that do not come from the author are the anchors: the examples of RFC 8785, the
-Wycheproof vectors of section 9 and the conformance corpus read against the text.
+references that do not come from the author are the examples of RFC 8785 and the Wycheproof vectors
+of section 9. The conformance corpus is the author's own, read against the text; it is not an
+outside reference.
 
 ## 18. Identifiers shown to people
 

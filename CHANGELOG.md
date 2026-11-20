@@ -36,6 +36,14 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
 - `reason-codes.md` §8: `OFFLINE_MANIFEST_MISSING` and `COMPLETENESS_OFFLINE_MISSING_MANIFEST`
   keep the severity `review` as producer vocabulary, and a verifier refuses a bundle with no
   `manifest.json` with `bundle_root_invalid` and `OFFLINE_FAIL`, as it already does.
+- `conformance-testing.md` §8: the oracles are independent only in the sense that section
+  defines, written from the specification without reading the implementations, by the same
+  maintainer; they and the remediation baseline are kept with the corpus source, which is not
+  published. The names `independent-conformance-oracle-v1` and the values of
+  `CONFORMANCE_ORACLE_POLICY.json` are unchanged.
+- `threat-model.md` §17: the conformance corpus is the author's own and is not an outside
+  reference. The earlier sentence listed it among the references that do not come from the
+  author.
 
 ### Added
 - `README.md`: a section "How this project is built", the same in the four repositories.
