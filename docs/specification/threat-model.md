@@ -906,6 +906,14 @@ revoked root `key_id` could rename it to an active one carrying the same key, be
 new key, and two labels of one key make every entry or registry that names either of them
 ambiguous.
 
+**A demo key whose private key is public: `demo-key-1`.** The private key of `demo-key-1`, the
+demo issuer key that the example of `schemas/trust_registry.schema.json` lists as rotated out, is in
+the public history of the `loquitur-schemas` repository. Anyone can sign with it, so a signature
+made with it shows nothing about who made it. It is treated as compromised and is retired: it must
+never be trusted for anything, and no trust registry or trust-root document an operator supplies
+should list it as `active`. The schema example keeps it only as a key whose window ended before
+that registry takes effect, so no evaluation time inside the registry's window finds it in force.
+
 **What a relying party loses.** A verdict reflects the trust material supplied to the run and
 nothing newer. A compromise that the operator's copy of a trust registry or of the trust-root
 document does not yet record is invisible to the verifier (section 8, item 4), and fetching current

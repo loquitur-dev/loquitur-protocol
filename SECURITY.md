@@ -106,3 +106,14 @@ implementations do not deliver.
 Out of scope: the capabilities a report lists in `not_implemented_capabilities` for that
 run; stating that one of them is absent is a correct reading of the documentation, not a
 finding. Trust-registry root-signature verification is implemented and in scope.
+
+## Retired key: `demo-key-1`
+
+The private key of `demo-key-1`, a demo issuer key of the synthetic examples, is in the public
+history of the `loquitur-schemas` repository. Anyone can sign with it, so a signature made with it
+shows nothing about who made it. The key is treated as compromised and is retired: it must never
+be trusted for anything, and no trust registry or trust-root document should list it as `active`.
+The trust-registry schema of release 0.1.0 keeps it in its example only as a key whose window
+ended before that registry takes effect. Section 15 of the protocol's
+[`threat-model.md`](https://github.com/loquitur-dev/loquitur-protocol/blob/main/docs/specification/threat-model.md)
+says the same.
