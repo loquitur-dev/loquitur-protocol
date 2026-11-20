@@ -61,7 +61,7 @@ loquitur-protocol/
 │  ├─ validate_corpus.py                   # validates the pinned archive or an extraction of it
 │  └─ verify_release_set.py                # checks the release set across the sibling repositories
 │
-│  # normative governance artifacts (the published contract surface)
+│  # contract and governance data (UPPER_SNAKE), then release tooling (lower case), as docs/specification/README.md §3.3 names them
 ├─ PROTOCOL_RELEASE.json
 ├─ CONFORMANCE_AUTHORITY.json
 ├─ CONFORMANCE_LOCK.json

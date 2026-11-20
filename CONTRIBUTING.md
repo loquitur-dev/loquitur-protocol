@@ -49,8 +49,9 @@ Non-goals unless explicitly scoped:
 - undocumented public contract changes.
 
 Registering a value of a registered vocabulary, such as a new asset type or workflow, is not a
-non-goal: it is welcome through a proposal, under
-[`verification-vocabularies.md`](docs/specification/verification-vocabularies.md) section 9.
+non-goal: it is welcome as a pull request under
+[`verification-vocabularies.md`](docs/specification/verification-vocabularies.md) section 9, and
+needs no change proposal of its own ([`GOVERNANCE.md`](GOVERNANCE.md), "Registering a value").
 
 ## Contributions during the preview
 
@@ -86,8 +87,8 @@ code, or documentation-site, website or user-interface application code to this 
 [`docs/maintainers/`](docs/maintainers/) holds the documents written for the maintainer and for
 contributors rather than for readers of the specification:
 
-- [`testing.md`](docs/maintainers/testing.md): how to run the checks, on Linux, macOS and Windows,
-  and what each covers;
+- [`testing.md`](docs/maintainers/testing.md): how to run the checks on Linux and Windows (macOS
+  is not tested), and what each covers;
 - [`REPOSITORY_LAYOUT.md`](docs/maintainers/REPOSITORY_LAYOUT.md): the map of the tree, file by
   file;
 - [`conformance.md`](docs/maintainers/conformance.md): what the conformance archive is, how to

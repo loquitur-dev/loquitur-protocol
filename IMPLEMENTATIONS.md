@@ -18,4 +18,7 @@ not an audit.
 | `loquitur-verify` | verifier, directory and archive intake | Python 3.11 or later | `loquitur-verify-py` |
 | `@loquitur/verify` | verifier, directory intake | TypeScript, Node.js 22 or later | `loquitur-verify-ts` |
 
+Neither package is published on PyPI or npm: a package found there under either name is not one of
+these. Each installs from a clone of its repository.
+
 Each repository states its own publication status and what its releases have been tested against.
