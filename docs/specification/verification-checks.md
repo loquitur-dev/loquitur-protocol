@@ -44,9 +44,11 @@ mode defined with them and will not reuse those statuses.
 
 ### 2.1 `structure`
 
-The bundle is well formed: the files the manifest names are present, each object parses,
-and each satisfies the closed field contract for its kind. Answers *is this the shape of a
-Loquitur bundle*.
+The bundle is well formed: each object the run reads parses and satisfies the closed field
+contract for its kind. Answers *is this the shape of a Loquitur bundle*. When the check is
+established is stated by [`report-contract.md`](report-contract.md) §3.2, which is the rule.
+Whether every file the manifest names is present and matches its digest is judged in
+`integrity`.
 
 The published schemas cover the seven canonical object families in
 [`introduction.md`](introduction.md) §7, and `manifest.json`, `p1.json` and `envelope_env1.json` are

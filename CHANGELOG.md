@@ -27,6 +27,15 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   `docs/traceability/README.md`: the specification, the schemas package, both reference
   verifiers, their tools and their tests were written by the maintainer with the help of AI
   tools. The earlier text said this only of the maintainer's testing.
+- `verification-checks.md` §2.1: `report-contract.md` §3.2 is the rule for when `structure` is
+  established, and whether each file the manifest names is present is judged in `integrity`.
+  The earlier sentence placed the presence of declared files in `structure`.
+- `threat-model.md` §2: `REVIEW` means that a pass is not established, and it can hold when
+  every requested check was established, as `report-contract.md` §3.2 states. The earlier
+  text called it the verdict for questions the verifier could not answer.
+- `reason-codes.md` §8: `OFFLINE_MANIFEST_MISSING` and `COMPLETENESS_OFFLINE_MISSING_MANIFEST`
+  keep the severity `review` as producer vocabulary, and a verifier refuses a bundle with no
+  `manifest.json` with `bundle_root_invalid` and `OFFLINE_FAIL`, as it already does.
 
 ### Added
 - `README.md`: a section "How this project is built", the same in the four repositories.

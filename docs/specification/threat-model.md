@@ -101,12 +101,16 @@ the evidence describes the world correctly, that the entry appears in any regist
 see, that a value is right, or that any party is who it says it is outside the trust material handed
 over.
 
-`REVIEW` means *not established*, not *bad*. It is the verdict for questions the verifier
-could not answer: canonical input absent so the input-hash link cannot be rebuilt
+`REVIEW` means that a pass is *not established*, not *bad*: nothing failed, and at least one
+review reason holds ([`report-contract.md`](report-contract.md) §3.1 and §3.3). It can hold when
+every requested check was established: an entry that commits the verdict `WARN` or `REVIEW` leaves
+the `link` check established and still gives a review reason
+([`report-contract.md`](report-contract.md) §3.2). The review reasons are: canonical input absent
+so the input-hash link cannot be rebuilt
 ([`bundle-objects.md`](bundle-objects.md) §6), bundle members present that the manifest never
 declared ([`bundle-objects.md`](bundle-objects.md) §1), a registry entry whose committed verdict is
 `WARN` or `REVIEW` ([`registry-link.md`](registry-link.md) §6), no evaluation time, or no pinned
-trust root ([`trust-root.md`](trust-root.md) §2). The report lists each such question in
+trust root ([`trust-root.md`](trust-root.md) §2). The report lists each reason that holds in
 `review_reasons` ([`report-contract.md`](report-contract.md) §3.3). A consumer that treats `REVIEW`
 as success has taken on the risk the verifier explicitly refused to absorb. The CLI's
 `--accept-review` option does that for the reasons the operator names, and only for them; section 10
