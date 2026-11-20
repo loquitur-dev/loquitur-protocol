@@ -169,6 +169,8 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   Apache-2.0, and carries the release date once the release is tagged.
   `tests/test_citation_file.py` holds its version to `PROTOCOL_RELEASE.json` and its date to the
   heading of the release in this changelog.
+- `docs/maintainers/releasing.md`: the order in which the four repositories are merged and
+  tagged in a release made together, and the sibling checks that fail until all four are merged.
 
 ### Changed
 - `SECURITY.md`: the response times are set for one maintainer with no deputy; during an

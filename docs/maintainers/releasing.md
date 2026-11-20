@@ -119,8 +119,10 @@ place.
 
 ## Making a release
 
-1. The default branch carries the version to release in `PROTOCOL_RELEASE.json`, and its section
-   in `CHANGELOG.md`.
+1. The default branch carries the version to release in `PROTOCOL_RELEASE.json`, its section in
+   `CHANGELOG.md` headed with the date of the tag, `## [X.Y.Z] - YYYY-MM-DD`, and the same version
+   and date in `CITATION.cff` (`version`, `date-released`). A release made with the other three
+   repositories follows [the order below](#releasing-the-four-repositories-together).
 2. On that commit: `python tools/release_files.py check --tag vX.Y.Z`.
 3. Tag and check the tag locally:
 
@@ -132,6 +134,69 @@ place.
 
 4. Push the tag alone: `git push origin vX.Y.Z`. The workflow runs.
 5. Read the draft release, then publish it by hand.
+
+## Releasing the four repositories together
+
+A release of the protocol is made together with `loquitur-schemas`, `loquitur-verify-py` and
+`loquitur-verify-ts` when they change in step, as release 0.1.1 does: each names the others'
+release, or carries a copy of a tool the others carry. Each repository is released with its own
+workflow and its own signed tag, and the `siblings` job of each reads the other three at the head
+of their default branches, so the order of the steps matters.
+
+What fails while the four default branches disagree:
+
+- the `siblings` job of each repository merged before the last one, since a sibling's default
+  branch still holds the earlier release. For release 0.1.1:
+  - every repository: `tests/test_public_boundary.py` (in `loquitur-verify-ts`,
+    `test/public-boundary.test.ts`) requires the public-boundary tool to be byte for byte the
+    copy of every sibling;
+  - `loquitur-protocol`: the notes on code citations name release `0.1.1` of
+    `loquitur-verify-py` and `loquitur-schemas`, and `tests/test_code_citation_notes.py`,
+    `tests/test_threat_model_citations.py` and `tests/test_verdict_grounds_citations.py` compare
+    that release with the checked-out version;
+  - `loquitur-verify-py`: `tests/test_threat_model_observations.py` reads a heading of
+    `threat-model.md` that only release 0.1.1 of the protocol writes;
+- the `siblings` job of a pull request from a release branch, which reads the siblings' default
+  branches before any of them is merged;
+- the `siblings` job of any run on a repository not yet merged, once a sibling is: its notes,
+  tests and tool copies are those of the earlier release. A Dependabot pull request opened before
+  the release is such a run, and waits until step 8;
+- the `ci` job of a release workflow started on a tag while a sibling's default branch is behind.
+
+No other job reads a sibling. A failure of any other job is a defect, not a step of the
+transition.
+
+The steps:
+
+1. In each of the four release branches, the last commit, made on the day of the release, dates
+   the heading of the release in `CHANGELOG.md` (`## [X.Y.Z] - YYYY-MM-DD`) and, in this
+   repository, sets `date-released` in `CITATION.cff` to the same date. If the tags are made on a
+   later day, a further commit corrects the date before the tag.
+2. Open the four pull requests. Every job but `siblings` passes on each; the `siblings` job fails
+   as listed above.
+3. Merge the four pull requests with *Rebase and merge*, one after another and in this order:
+   `loquitur-protocol`, `loquitur-schemas`, `loquitur-verify-py`, `loquitur-verify-ts`, the
+   normative source first and the implementations after it. The run on the default branch of
+   each fails its `siblings` job, except the run of the last merge.
+4. Re-run the failed `siblings` jobs of the first three default branches (*Actions*, the run,
+   *Re-run failed jobs*). They now read four default branches of the same release, and pass.
+   The release continues only when the latest run on each of the four default branches passes in
+   full.
+5. Tag in the same order, each tag on the merged commit of its default branch, signed with
+   `git tag -s` and checked with `git tag -v` as [Making a release](#making-a-release) says, and
+   push each tag alone. Let the release workflow of one tag finish, and read its draft, before
+   pushing the next.
+6. Publish the four drafts by hand.
+7. Lock the documentation site to the four tags: in `sources.lock.json`, the commit each tag
+   names, read after `git tag -v` has checked the tag, then the release build and its checks; the
+   site is published only after them. The website, loquitur.dev, which links the errata page of
+   the documentation site, is published after the documentation site.
+8. Ask Dependabot to rebase its open pull requests (a comment `@dependabot rebase`), so that each
+   proposes the same pin for every workflow step that the release added.
+
+A failure at step 4 is fixed by a new commit on the default branch of the repository that fails.
+A release workflow whose `ci` job fails on a pushed tag because of a sibling is re-run once the
+sibling is fixed; the tag is never moved.
 
 ## Checking a release
 
