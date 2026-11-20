@@ -86,9 +86,9 @@
       "sha256": "b037ea83987506e4472973e834a8a5e183684bf6be22880db350c6314016d767"
     },
     {
-      "bytes": 75131,
+      "bytes": 75815,
       "path": "docs/specification/threat-model.md",
-      "sha256": "9f2f809db133deae80f4117dedbf8a8d9ee4f617642677931f1ffd8ae901d9d8"
+      "sha256": "8385f371e4d7731aa7449f67aecef44ab452e669d04ae175f16b77a8085c8abb"
     },
     {
       "bytes": 29037,

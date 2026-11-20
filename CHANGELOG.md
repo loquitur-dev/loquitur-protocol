@@ -54,6 +54,11 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   Google Project Zero's disclosure deadline, and the process is based on ISO/IEC 29147 and
   ISO/IEC 30111.
 
+### Security
+- `SECURITY.md` and `threat-model.md` §15 of the protocol: the private key of the demo
+  issuer key `demo-key-1` is in the public history of `loquitur-schemas`; the key is treated
+  as compromised, is retired and must never be trusted for anything.
+
 ## [0.1.0] - 2026-10-20
 
 First release of the Loquitur protocol specification. The public API is **not yet stable**
