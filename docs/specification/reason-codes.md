@@ -416,6 +416,12 @@ Three pairs of codes describe nearly the same condition: `OFFLINE_MANIFEST_MISSI
 `COMPLETENESS_OFFLINE_MISSING_CANONICAL_INPUT`. This version keeps each pair as two codes and
 states no difference between them.
 
+`OFFLINE_MANIFEST_MISSING` and `COMPLETENESS_OFFLINE_MISSING_MANIFEST` carry the severity
+`review` in the catalog of this version, as vocabulary a producer cites. A verifier does not reach
+`REVIEW` for a missing manifest: it refuses a bundle with no `manifest.json` as a whole, with the
+error `bundle_root_invalid` and the status `OFFLINE_FAIL`
+([`report-contract.md`](report-contract.md) §5.3), and its report cites no catalog code (§5.1).
+
 ## 9. Why `authorization` is a category of its own
 
 Narrated as an integrity failure, a revoked issuer key would tell the reader that the bundle
