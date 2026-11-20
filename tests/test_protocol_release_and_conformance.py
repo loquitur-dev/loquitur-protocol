@@ -144,7 +144,7 @@ def test_every_release_artifact_points_at_the_lock_and_none_repeats_the_pin() ->
     assert authority["canonical_corpus"] == {"lock_path": "CONFORMANCE_LOCK.json", "repository": "loquitur-conformance"}
     assert public["conformance_lock"] == "CONFORMANCE_LOCK.json"
     assert public["release_set_id"] == "loquitur-release-set-0.1.0"
-    assert public["protocol_release_id"] == "loquitur-protocol-0.1.0"
+    assert public["protocol_release_id"] == "loquitur-protocol-0.1.1"
     pinned = _lock()["corpus_id"]
     for path in sorted(ROOT.rglob("*")):
         relative = path.relative_to(ROOT).as_posix()

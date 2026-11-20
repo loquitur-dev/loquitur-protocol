@@ -2,7 +2,7 @@
 
 Status: normative.
 
-Protocol release 0.1, identified in `PROTOCOL_RELEASE.json` as `loquitur-protocol-0.1.0`. The
+Protocol release 0.1, identified in `PROTOCOL_RELEASE.json` as `loquitur-protocol-0.1.1`. The
 release is a public preview: its public API is not yet stable and may change before 1.0.0, and no
 independent cryptographic review of the protocol or of its reference verifiers has been done.
 

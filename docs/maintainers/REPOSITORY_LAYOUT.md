@@ -41,6 +41,7 @@ loquitur-protocol/
 ├─ vocabularies/                           # the registered vocabularies: asset types, workflows, anchoring methods
 ├─ tests/
 ├─ tools/
+│  ├─ check_commit_messages.py             # commit messages against the style rules, in the dco job
 │  ├─ check_corpus_stranger_run.py         # runs conformance-testing.md sections 1 and 2 in an empty directory
 │  ├─ check_normative_mirrors.py           # NORMATIVE_ARTIFACTS.json and the copies it declares
 │  ├─ check_protocol_release.py            # the release artifacts and the archive they pin
@@ -84,6 +85,14 @@ loquitur-protocol/
 ├─ GOVERNANCE.md
 ├─ CODE_OF_CONDUCT.md
 ├─ CITATION.cff                           # how to cite this work; GitHub shows it as "Cite this repository"
+├─ STABILITY.md                           # what may change before 1.0.0, and how a change is announced
+├─ ERRATA.md                              # the errata of each release
+├─ allowed_signers                        # the public SSH key that signs release tags
+├─ REUSE.toml                             # copyright and license of every file, in the REUSE format
+├─ LICENSES/                              # the license texts under their SPDX identifiers, for REUSE
+│  ├─ Apache-2.0.txt
+│  ├─ CC-BY-4.0.txt
+│  └─ MIT.txt
 ├─ NOTICE                                 # copyright, and which license covers which files
 ├─ LICENSE-APACHE                         # Apache License 2.0: with LICENSE-MIT, every file LICENSE-docs does not cover
 ├─ LICENSE-MIT                            # MIT license: the other license of those files, at the recipient's option

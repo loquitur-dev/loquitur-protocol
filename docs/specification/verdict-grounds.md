@@ -11,7 +11,7 @@ schemas, with no access to any implementation.
 > **Non-normative note on citations.** §6 cites definitions of
 > `src/loquitur/schemas/verdict_grounds.py` in `loquitur-schemas`, a reference implementation,
 > which is a separate repository and not part of this one, in the form `<module>.py::<name>`,
-> and names the refusals each rule's check emits. The citations resolve in release `0.1.0` of
+> and names the refusals each rule's check emits. The citations resolve in release `0.1.1` of
 > `loquitur-schemas`, once that repository is published, and name no line, and this
 > repository's tests check them against the source of a `loquitur-schemas` checkout placed beside
 > it, and that checkout's version against the release named here. The citations are not part of

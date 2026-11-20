@@ -11,7 +11,7 @@ the schemas' `enum` cannot express.
 > **Non-normative note on citations.** The one citation of the form `<module>.py::<name>` in
 > this document names the module docstring of `src/loquitur/verify/narrative.py` in
 > `loquitur-verify-py`, the reference implementation, which is a separate repository and not part
-> of this one. It resolves in release `0.1.0` of `loquitur-verify-py`, once that repository is
+> of this one. It resolves in release `0.1.1` of `loquitur-verify-py`, once that repository is
 > published, and names no line, and this repository's tests check it against the source of a
 > `loquitur-verify-py` checkout placed beside it, and that checkout's version against the release
 > named here. The citation is evidence, not part of the protocol.

@@ -1,7 +1,7 @@
 {
   "schema_version": "loquitur.requirements_inventory.v1",
   "inventory_version": 1,
-  "protocol_release": "loquitur-protocol-0.1.0",
+  "protocol_release": "loquitur-protocol-0.1.1",
   "corpus_lock": "CONFORMANCE_LOCK.json",
   "scope": "Every sentence of a part that carries MUST, MUST NOT, REQUIRED, SHALL or SHALL NOT, outside introduction.md section 4.1 and fenced code, and every row of the tables, numbered lists and headings docs/traceability/rule-tables.json lists. A sentence carrying only SHOULD, SHOULD NOT, RECOMMENDED, NOT RECOMMENDED, MAY or OPTIONAL has a record of kind advisory, with no coverage obligation. A requirement stated in the indicative outside the listed tables binds as well (introduction.md section 4.2) and is not listed here.",
   "doc_codes": {

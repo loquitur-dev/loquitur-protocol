@@ -97,7 +97,7 @@
       "status": "current"
     }
   ],
-  "protocol_release_id": "loquitur-protocol-0.1.0",
+  "protocol_release_id": "loquitur-protocol-0.1.1",
   "registered_vocabularies": {
     "files": {
       "anchoring_method": "vocabularies/anchoring_method.json",

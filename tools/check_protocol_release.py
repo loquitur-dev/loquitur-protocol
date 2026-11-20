@@ -37,7 +37,7 @@ import corpus_archive  # noqa: E402
 from refresh_prose_digests import verify as verify_prose_digests  # noqa: E402
 
 EXPECTED_RELEASE_SET = "loquitur-release-set-0.1.0"
-EXPECTED_PROTOCOL_RELEASE = "loquitur-protocol-0.1.0"
+EXPECTED_PROTOCOL_RELEASE = "loquitur-protocol-0.1.1"
 EXPECTED_PROFILE = "independent-conformance-oracle-v1"
 EXPECTED_ORACLE = "loquitur.independent_conformance_oracle.v1"
 EXPECTED_STATUSES = ["pass", "warning", "review", "fail"]
