@@ -53,6 +53,9 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
 - `allowed_signers`: the public SSH key that signs release tags, and in
   `docs/maintainers/releasing.md` how to check a tag with it and what the maintainer does if
   the key is compromised.
+- `tools/check_commit_messages.py`, run by the `dco` job of the CI: commit messages are held to
+  the commit-message rules of the style, with Dependabot's commits exempt. The public-boundary
+  tool says that it does not read commit messages and names this check.
 
 ### Changed
 - `SECURITY.md`: the response times are set for one maintainer with no deputy; during an
