@@ -26,7 +26,8 @@ verifiers, their tools and their tests were written by the maintainer with the h
 the maintainer's own testing, the conformance corpus included, is internal verification, not an
 audit. What this preview does not provide is listed in
 [`docs/preview-limitations.md`](docs/preview-limitations.md), and what release 0.1 does not claim
-in section 12 of [`introduction.md`](docs/specification/introduction.md).
+in section 12 of [`introduction.md`](docs/specification/introduction.md). What may change before
+1.0.0, and how a change is announced, is in [`STABILITY.md`](STABILITY.md).
 
 ## How this project is built
 
