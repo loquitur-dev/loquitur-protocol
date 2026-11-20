@@ -47,6 +47,9 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
 
 ### Added
 - `README.md`: a section "How this project is built", the same in the four repositories.
+- `README.md`: the license section says that Apache-2.0 includes a patent license, that a
+  recipient who chooses MIT does not receive it, and that the project makes no other patent
+  commitment.
 
 ### Changed
 - `SECURITY.md`: the response times are set for one maintainer with no deputy; during an

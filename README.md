@@ -166,6 +166,11 @@ tools and the tests among them, is licensed under either of
 
 at your option. [`NOTICE`](NOTICE) states which license covers which files.
 
+Patents: the Apache License, Version 2.0 includes a patent license from each contributor (its
+section 3). The MIT license contains no express patent license, so a recipient who chooses MIT
+does not receive that patent license. CC BY 4.0 licenses no patent rights (its section 2(b)(2)).
+The project makes no patent commitment beyond the licenses themselves.
+
 Unless you explicitly state otherwise, any contribution you intentionally submit for inclusion in
 this repository, as defined in the Apache License, Version 2.0, is licensed as the file it changes:
 the specification prose under CC BY 4.0, and everything else dual licensed as above, without any
