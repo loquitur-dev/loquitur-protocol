@@ -54,6 +54,11 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   a change and not an erratum. The rule was applied before; it was not written down here.
 - `reason-codes.md`, `threat-model.md` and `verdict-grounds.md`: their code citations resolve in
   release `0.1.1` of `loquitur-verify-py` and `loquitur-schemas`, whose code is that of 0.1.0.
+- `anchor-commitment.md` §2: in Certificate Transparency a log signs the SCT over a
+  precertificate that does not contain it (RFC 6962 sections 3.1 and 3.2), and RFC 6962 is
+  added to the informative references of `introduction.md` §10.2. The earlier sentence said
+  that the CA never signs the SCT, which is false for an SCT embedded in a certificate: the
+  CA signs the certificate that carries it.
 
 ### Added
 - `README.md`: a section "How this project is built", the same in the four repositories.

@@ -58,3 +58,8 @@ These correct the text of release 0.1.0.
   as compromised, is retired and must never be trusted for anything.
 - `reason-codes.md`, `threat-model.md` and `verdict-grounds.md`: their code citations resolve in
   release `0.1.1` of `loquitur-verify-py` and `loquitur-schemas`, whose code is that of 0.1.0.
+- `anchor-commitment.md` §2: in Certificate Transparency a log signs the SCT over a
+  precertificate that does not contain it (RFC 6962 sections 3.1 and 3.2), and RFC 6962 is
+  added to the informative references of `introduction.md` §10.2. The earlier sentence said
+  that the CA never signs the SCT, which is false for an SCT embedded in a certificate: the
+  CA signs the certificate that carries it.

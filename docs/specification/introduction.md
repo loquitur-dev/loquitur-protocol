@@ -395,6 +395,8 @@ It answers the questions of RFC 6973 section 7 from what that part and
 - [RFC 6979] Pornin, T., "Deterministic Usage of the Digital Signature Algorithm (DSA) and
   Elliptic Curve Digital Signature Algorithm (ECDSA)", RFC 6979, August 2013,
   https://www.rfc-editor.org/rfc/rfc6979.
+- [RFC 6962] Laurie, B., Langley, A., and E. Kasper, "Certificate Transparency", RFC 6962,
+  June 2013, https://www.rfc-editor.org/rfc/rfc6962.
 - [Wycheproof] Project Wycheproof, test vectors for cryptographic libraries,
   https://github.com/C2SP/wycheproof.
 - [RFC 3161] Adams, C., Cain, P., Pinkas, D., and R. Zuccherato, "Internet X.509 Public Key
