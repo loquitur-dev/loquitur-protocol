@@ -430,9 +430,10 @@ This section is informative.
 For release 0.1:
 
 - no independent security or cryptographic review of the specification or of either
-  implementation has been done, and no audit of any kind; the maintainer's own testing, carried out
-  with the help of AI tools, the conformance corpus included, is internal verification and not an
-  audit;
+  implementation has been done, and no audit of any kind;
+- the specification, the schemas package, both reference verifiers, their tools and their tests
+  were written by the maintainer with the help of AI tools; the maintainer's own testing, the
+  conformance corpus included, is internal verification, not an audit;
 - conformance to this specification, or to the conformance corpus, is not compliance with any law,
   regulation or standard, and no certification of any kind exists;
 - the release is a preview and is not presented as fit for production use or for decisions of real

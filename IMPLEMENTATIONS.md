@@ -8,8 +8,10 @@ This file changes without a protocol release;
 
 Both reference implementations were written separately against the specification, by the same
 maintainer. Their agreement shows that the text can be implemented as written; it is not
-independent evidence that the text is right. Any testing of them by the maintainer is carried out
-with the help of AI tools and is internal verification, not an audit.
+independent evidence that the text is right. The specification, the schemas package, both
+reference verifiers, their tools and their tests were written by the maintainer with the help of
+AI tools; the maintainer's own testing, the conformance corpus included, is internal verification,
+not an audit.
 
 | Implementation | Role | Language | Repository |
 | --- | --- | --- | --- |

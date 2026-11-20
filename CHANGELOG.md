@@ -23,6 +23,13 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   no difference between them is stated.
 - `CONTRIBUTING.md` and `docs/maintainers/releasing.md`: pull requests are merged with
   *Rebase and merge* only. The earlier text described repairing the sign-off of a squash merge.
+- `introduction.md` §12, `README.md`, `IMPLEMENTATIONS.md` and the generated
+  `docs/traceability/README.md`: the specification, the schemas package, both reference
+  verifiers, their tools and their tests were written by the maintainer with the help of AI
+  tools. The earlier text said this only of the maintainer's testing.
+
+### Added
+- `README.md`: a section "How this project is built", the same in the four repositories.
 
 ## [0.1.0] - 2026-10-20
 

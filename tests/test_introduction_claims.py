@@ -42,9 +42,9 @@ ALLOWED = {
         "  implementation has been done",
     ),
     "audit": (
-        "and no audit of any kind; the maintainer's own testing, carried out\n"
-        "  with the help of AI tools, the conformance corpus included, is internal verification and not an\n"
-        "  audit",
+        "and no audit of any kind;",
+        "the maintainer's own testing, the\n"
+        "  conformance corpus included, is internal verification, not an audit;",
     ),
 }
 
