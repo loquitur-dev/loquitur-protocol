@@ -33,8 +33,8 @@ any anchor can be made: an anchor inside the bytes `H` covers would change `H`, 
 message that no longer exists. The issuer signs that message before any anchor exists, and so cannot
 sign the anchor. The signing payload of [`signing-envelope-v2.md`](signing-envelope-v2.md), the
 registry entry without the members `signature`, `anchor` and `anchored_at`, MUST therefore keep
-excluding all three. Certificate Transparency resolves the same circularity the same way: the CA
-never signs the SCT.
+excluding all three. Certificate Transparency meets a similar circularity the same way: a log signs
+the SCT over a precertificate that does not contain it ([RFC 6962] sections 3.1 and 3.2).
 
 > **Non-normative note.** The reference implementations name that set of excluded members
 > `SIGNING_PAYLOAD_EXCLUDED_FIELDS`. The rule is the set, not the constant.

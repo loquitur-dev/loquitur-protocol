@@ -21,9 +21,9 @@
       "sha256": "10363b63642070e86d6c7bfa3521cb1f6c05e002d4f1591cf9015fe85b71f50d"
     },
     {
-      "bytes": 7158,
+      "bytes": 7230,
       "path": "docs/specification/anchor-commitment.md",
-      "sha256": "3b4e658cb983e9a01acb3f029dd60ba2e34f098c39abd8ba14e91b4b14b85541"
+      "sha256": "57cac260da342df9683f02bac6096d9a07b8e728c8057dfcd22b6f3ae9598b24"
     },
     {
       "bytes": 47981,
@@ -51,9 +51,9 @@
       "sha256": "91120edb87c5e7b14dee4a052510708e90d5b66b42028611f3c182e686e0129c"
     },
     {
-      "bytes": 30747,
+      "bytes": 30891,
       "path": "docs/specification/introduction.md",
-      "sha256": "a8dfb3c68a4ab429a1111264fff5a8df73922afdd290b49890db7b03ee455c0b"
+      "sha256": "2235d367510c143e6d24fb7c80171f04fba95bc08381e4f3472d9782abe3ce26"
     },
     {
       "bytes": 8357,
