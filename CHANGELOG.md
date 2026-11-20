@@ -4,6 +4,26 @@ All notable changes to `loquitur-protocol` are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project targets [semantic versioning](https://semver.org/spec/v2.0.0.html) once the public API stabilizes.
 
+## [Unreleased]
+
+### Errata
+These corrections change the wording of the specification and of the contributor documents.
+None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus or a vector.
+- `report-contract.md` §3.1: `OFFLINE_REVIEW` means that a pass is not established, and it
+  can hold when every requested check was established (§3.2). The earlier sentence could be
+  read as "not every check was established".
+- `report-contract.md` §4: exit `64` is named as `EX_USAGE` of the BSD `sysexits.h`
+  convention.
+- `threat-model.md` §5: a root is a bare public key of a named key type, as `trust-root.md`
+  §1 states, and only `secp256k1` keys verify in this release. The earlier sentence said
+  "a bare secp256k1 public key".
+- `trust-registry-authorization.md` §6: the reason why the key's window is judged before its
+  scope (rows 11 and 12 before 13).
+- `reason-codes.md` §8: three pairs of nearly identical codes are kept as two codes each, and
+  no difference between them is stated.
+- `CONTRIBUTING.md` and `docs/maintainers/releasing.md`: pull requests are merged with
+  *Rebase and merge* only. The earlier text described repairing the sign-off of a squash merge.
+
 ## [0.1.0] - 2026-10-20
 
 First release of the Loquitur protocol specification. The public API is **not yet stable**

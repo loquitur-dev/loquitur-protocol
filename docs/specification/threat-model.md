@@ -428,9 +428,9 @@ standing between that chain and exit 0 is the root gate. That is the whole secur
 **What pinning a root does not do.** It authenticates the registry document. It does not
 establish that the root key belongs to any particular organization; that binding is
 whatever process the operator used to obtain the root document, and the protocol has no
-opinion about it. It does not verify a certificate chain: a root here is a bare secp256k1
-public key with a validity window and a status, on a closed field set
-([`trust-root.md`](trust-root.md) §3). Reading roots from the registry they authenticate would be
+opinion about it. It does not verify a certificate chain: a root here is a bare public key
+of a named key type, with a validity window and a status, on a closed field set
+([`trust-root.md`](trust-root.md) §3); in this release only `secp256k1` keys verify. Reading roots from the registry they authenticate would be
 circular and is refused by construction: the document must be a separate file
 ([`trust-root.md`](trust-root.md) §3).
 
