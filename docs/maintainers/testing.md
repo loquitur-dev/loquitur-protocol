@@ -6,9 +6,9 @@ This page says how to run this repository's checks and what each covers.
 ## Running the checks
 
 The checks need Python 3.11 or later and the packages `requirements-dev.txt` lists. This
-repository is not a Python package and installs nothing itself. The suite runs on Linux and on
-Windows; macOS is not tested. From the repository root, on Linux (the same commands apply on
-macOS):
+repository is not a Python package and installs nothing itself. CI runs the suite on Linux only;
+the maintainer runs it on Windows by hand, and macOS is not tested. From the repository root, on
+Linux (the same commands apply on macOS, which is not tested):
 
 ```bash
 python3 -m venv .venv

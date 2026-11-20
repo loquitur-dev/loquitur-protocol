@@ -7,10 +7,10 @@ non-normative note saying that the citations are not part of the protocol and na
 reader of a published copy can resolve: the release of the cited repository, which must be the
 version of its checkout beside this one.
 
-A citation that names a line is only true of one state of the file, and the published copies of
-these repositories carry one commit each, so no such state can be resolved there. The citations
-therefore name a definition, `<module>.py::<name>`, which any checkout that still defines it
-resolves.
+A citation that names a line is only true of one state of the file, and the published history of
+these repositories is not the history the citations were written against, so a line cannot be
+resolved there. The citations therefore name a definition, `<module>.py::<name>`, which any
+checkout that still defines it resolves.
 
 This test finds every Markdown file of the repository that cites code and requires that note above
 its first section. It also resolves the citation no other test resolves: the one of reason-codes.md

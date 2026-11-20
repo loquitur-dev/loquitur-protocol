@@ -112,6 +112,26 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   repository is published" are removed.
 - `reason-codes.md` §2 and `verdict-grounds.md` §3 and §6: em dashes in headings are replaced by
   a colon or a period, and an empty cell reads "none".
+- `CONTRIBUTING.md`: a value of a registered vocabulary is registered by a pull request and
+  needs no change proposal, as `GOVERNANCE.md` says; the earlier text said "through a
+  proposal". The checks are run on Linux and Windows, and macOS is not tested, as
+  `docs/maintainers/testing.md` says; the earlier text named macOS among the platforms.
+- `docs/maintainers/testing.md`: CI runs the suite on Linux only, and the maintainer runs it on
+  Windows by hand. The earlier text did not say which runs are recorded.
+- `CODE_OF_CONDUCT.md`: a conduct report that involves a vulnerability goes through `SECURITY.md`,
+  or through a private channel agreed with the maintainer. The earlier text spoke of a "secure
+  reporting channel", which `SECURITY.md` does not offer.
+- `docs/preview-limitations.md`: the protocol and both reference verifiers are maintained by one
+  person with the help of AI tools, the release is not presented as fit for production use or
+  for decisions of real value, and the verifiers do not check anchoring, transparency, the truth
+  of the evidence or the correctness of a value.
+- `IMPLEMENTATIONS.md`: neither package is published on PyPI or npm, so a package found there
+  under either name is not one of these.
+- `docs/maintainers/REPOSITORY_LAYOUT.md`: the root JSON files are contract and governance data
+  and release tooling, as `docs/specification/README.md` §3.3 names them; the earlier comment
+  called them all "the published contract surface".
+- `tests/test_code_citation_notes.py`: the reason why a citation names no line no longer says
+  that each repository carries one commit.
 
 ### Added
 - `README.md`: a section "How this project is built", the same in the four repositories.
