@@ -50,6 +50,9 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
 - `README.md`: the license section says that Apache-2.0 includes a patent license, that a
   recipient who chooses MIT does not receive it, and that the project makes no other patent
   commitment.
+- `allowed_signers`: the public SSH key that signs release tags, and in
+  `docs/maintainers/releasing.md` how to check a tag with it and what the maintainer does if
+  the key is compromised.
 
 ### Changed
 - `SECURITY.md`: the response times are set for one maintainer with no deputy; during an
