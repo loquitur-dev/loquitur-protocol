@@ -2,11 +2,14 @@ cff-version: 1.2.0
 message: "If you refer to this work, please cite it as below."
 title: "Loquitur protocol: specification, governance and conformance corpus"
 type: software
-version: 0.1.0
-date-released: "2026-10-20"
+version: 0.1.1
+# date-released is set to the date of the release tag in the commit that the tag names, as the
+# heading of the release in CHANGELOG.md is; until then the version is not yet released.
 abstract: >-
   An open protocol for verifiable records of the evidence behind valuations.
   Alpha preview, maintained by one person, with no external review yet.
+  The specification prose is licensed under CC-BY-4.0; every other file under
+  MIT OR Apache-2.0, as NOTICE states.
 authors:
   - family-names: "Venè"
     given-names: "Andrea"
