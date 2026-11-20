@@ -29,6 +29,9 @@ These correct the text of release 0.1.0.
   no difference between them is stated.
 - `CONTRIBUTING.md` and `docs/maintainers/releasing.md`: pull requests are merged with
   *Rebase and merge* only. The earlier text described repairing the sign-off of a squash merge.
+- `CONTRIBUTING.md` and `README.md`: Dependabot's commits carry Dependabot's own sign-off line,
+  whose address is not that of their author, and the maintainer reads each before it is merged.
+  The earlier text said that every commit carries a sign-off matching its author.
 - `introduction.md` §12, `README.md`, `IMPLEMENTATIONS.md` and the generated
   `docs/traceability/README.md`: the specification, the schemas package, both reference
   verifiers, their tools and their tests were written by the maintainer with the help of AI
@@ -45,8 +48,11 @@ These correct the text of release 0.1.0.
 - `conformance-testing.md` §8: the oracles are independent only in the sense that section
   defines, written from the specification without reading the implementations, by the same
   maintainer; they and the remediation baseline are kept with the corpus source, which is not
-  published. The names `independent-conformance-oracle-v1` and the values of
-  `CONFORMANCE_ORACLE_POLICY.json` are unchanged.
+  published. `release_posture` in `public_spec_manifest.json` now says the same. The names
+  `independent-conformance-oracle-v1`, the values of `CONFORMANCE_ORACLE_POLICY.json`, the
+  status values that begin with `independent-conformance-oracle` and the `current_enforcement`
+  value of each repository's `CONFORMANCE_CONSUMER.json` are unchanged, and use the word in the
+  sense §8 defines.
 - `threat-model.md` §17: the conformance corpus is the author's own and is not an outside
   reference. The earlier sentence listed it among the references that do not come from the
   author.
@@ -55,7 +61,9 @@ These correct the text of release 0.1.0.
   a change and not an erratum. The rule was applied before; it was not written down here.
 - `SECURITY.md` and `threat-model.md` §15 of the protocol: the private key of the demo
   issuer key `demo-key-1` is in the public history of `loquitur-schemas`; the key is treated
-  as compromised, is retired and must never be trusted for anything.
+  as compromised, is retired and must never be trusted for anything. The example of the
+  trust-registry schema still lists it as `active`, as release 0.1.0 published it, since a
+  documentation release changes no schema; release 0.2 is planned to list it as `revoked`.
 - `reason-codes.md`, `threat-model.md` and `verdict-grounds.md`: their code citations resolve in
   release `0.1.1` of `loquitur-verify-py` and `loquitur-schemas`, whose code is that of 0.1.0.
 - `anchor-commitment.md` §2: in Certificate Transparency a log signs the SCT over a
@@ -65,7 +73,8 @@ These correct the text of release 0.1.0.
   CA signs the certificate that carries it.
 - `threat-model.md` §5: the runner branches on four cases, as `trust-root.md` §6 states; the
   table adds the root whose window does not hold the evaluation time, which gives `REVIEW`
-  with `trust_root_outside_validity_window`. The earlier table listed three cases.
+  with `trust_root_outside_validity_window`, and its `PASS` row requires an evaluation time, as
+  the table of `trust-root.md` §6 does. The earlier table listed three cases.
 - `threat-model.md` §1: the property under attack is that every run ends in a report or a
   refusal of the invocation, never in a crash. The earlier sentence said that a verdict is
   always produced, which a refused invocation or an internal error does not do.
@@ -106,10 +115,10 @@ These correct the text of release 0.1.0.
 - `verification-checks.md` §4.2: offline verification examines a private bundle, optionally
   with the inputs `report-contract.md` §1 lists. The earlier text spoke of a "disclosed
   package", which no part defines.
-- `reason-codes.md` §3: a coordinated change updates the three schema enums, not two. A new
-  paragraph states that before the first publication `LCP-0001` and `LCP-0009` changed the set
-  of `loquitur.reason_codes.v1` without a new identifier, and that the rule binds every change
-  after release 0.1.0; `docs/change-proposals.md` records the exception of `LCP-0009`. The
+- `reason-codes.md` §3: a coordinated change updates the three schema enums, not two. A
+  non-normative note states that before the first publication `LCP-0001` and `LCP-0009` changed
+  the set of `loquitur.reason_codes.v1` without a new identifier, and `docs/change-proposals.md`
+  records both. The
   description of `catalog_version` in the catalog schema is unchanged in this release.
 - `reason-codes.md` §5: "the guarantee" is now "the property".
 - `reason-codes.md` and `verdict-grounds.md`, notes on citations: the words "once that
@@ -126,9 +135,10 @@ These correct the text of release 0.1.0.
   or through a private channel agreed with the maintainer. The earlier text spoke of a "secure
   reporting channel", which `SECURITY.md` does not offer.
 - `docs/preview-limitations.md`: the protocol and both reference verifiers are maintained by one
-  person with the help of AI tools, the release is not presented as fit for production use or
-  for decisions of real value, and the verifiers do not check anchoring, transparency, the truth
-  of the evidence or the correctness of a value.
+  person, the specification, the schemas package, both reference verifiers, their tools and their
+  tests were written by the maintainer with the help of AI tools, the release is not presented as
+  fit for production use or for decisions of real value, and the verifiers do not check anchoring,
+  transparency, the truth of the evidence or the correctness of a value.
 - `IMPLEMENTATIONS.md`: neither package is published on PyPI or npm, so a package found there
   under either name is not one of these.
 - `docs/maintainers/REPOSITORY_LAYOUT.md`: the root JSON files are contract and governance data

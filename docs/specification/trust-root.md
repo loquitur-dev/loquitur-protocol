@@ -410,17 +410,21 @@ This section is informative.
 
 A root of this version is a bare public key the operator pins, not a certificate, an entry of a
 trusted list or a role of signed update metadata. Each of the designs below does part of the same
-job, and each needs something a verifier of this release does not take: a network, a further
-party on the path of the verdict, or a curve other than the one this release verifies.
+job, and each brings what this version leaves out of a verifier: a network, a further party on
+the path of the verdict, or the building of certificate chains and the parsing of revocation data.
+This version keeps one key type and one closed document format.
 
 - **X.509 certificates.** A chain binds a key to a name through certification authorities and is
   validated by the procedure of [RFC 5280] section 6; whether a certificate is revoked is read from
   a CRL or an OCSP response, which a verifier fetches from the network or must be handed with the
-  data. The cryptographic suites ETSI publishes for electronic signatures and seals,
-  [ETSI TS 119 312], do not list secp256k1, the one curve this release verifies
-  ([`cryptographic-capabilities.md`](cryptographic-capabilities.md) §5). A bare root keeps the
-  check offline and on that curve. What it gives up is any binding of the root key to an
-  organization, which §1 leaves to the operator.
+  data. X.509 needs neither the network nor another curve: a certificate can carry a secp256k1
+  key, and a CRL can be supplied as a file. What it needs is chain building and the parsing of
+  revocation data in the verifier, which this version leaves out; X.509 with secp256k1 keys and
+  revocation data supplied as files could be added as a later profile. What a bare root gives up
+  is any binding of the root key to an organization, which §1 leaves to the operator. Separately,
+  the cryptographic suites ETSI publishes for electronic signatures and seals, [ETSI TS 119 312],
+  do not list secp256k1, the one curve this release verifies
+  ([`cryptographic-capabilities.md`](cryptographic-capabilities.md) §5).
 - **The Update Framework.** [TUF] distributes signed metadata from a repository through the roles
   root, targets, snapshot and timestamp. A client detects a frozen or rolled-back repository
   because it downloads timestamp metadata that is frequently re-signed, and refuses metadata whose

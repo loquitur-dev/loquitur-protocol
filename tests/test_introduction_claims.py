@@ -71,9 +71,10 @@ def _claim_needles() -> list[str]:
     return list(module.CLAIM_DISCIPLINE_SUBSTRINGS) + list(module.DISCLOSURE_SUBSTRINGS)
 
 
-# Names of work that is not published, as the SHA-256 of their lower-case UTF-8 form, so that the
-# test can refuse them without naming them. The check is the plain substring search it would be
-# with the names spelled out: every window of the text as long as a name is hashed and compared.
+# Names of work that is not published, as the SHA-256 of their lower-case UTF-8 form rather than
+# spelled out. A digest of a short name keeps it out of the text of the test, not from anyone who
+# tries candidate names. The check is the plain substring search it would be with the names spelled
+# out: every window of the text as long as a name is hashed and compared.
 UNPUBLISHED_WORK_SHA256 = {
     2: {"951a4d36e0a9018b7b895a76402a7b6b22419885cb884dec61bb3b824747dee4"},
     10: {

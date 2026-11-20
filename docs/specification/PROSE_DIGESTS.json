@@ -11,9 +11,9 @@
       "sha256": "6f46b486284634fd086af629aee4f69cb486d6d72e2c4919c9b631599d4937f0"
     },
     {
-      "bytes": 9140,
+      "bytes": 9117,
       "path": "docs/change-proposals.md",
-      "sha256": "ac83ca8718d8cb8d86c69bbc9f0cb08b58de4ef160ae42a15c448b8239bf309d"
+      "sha256": "fbde6b9731e5b8bf5187fa3fbc5a05ddb66707d71cc42fa97b36f31286bddb2d"
     },
     {
       "bytes": 14429,
@@ -61,9 +61,9 @@
       "sha256": "40b55dbfae8279ccdb88d6b6e703f18af174da4772aa76251e4abd4dbc7201b1"
     },
     {
-      "bytes": 24279,
+      "bytes": 24298,
       "path": "docs/specification/reason-codes.md",
-      "sha256": "d3da23ac20609f5c673e670fb3062b2bafb521e83e6c8db814f87f94e26cb832"
+      "sha256": "a83658dfe5a387d6c598eff473b48cf2968f41f28bc54d4dedbfc357566f7f26"
     },
     {
       "bytes": 10727,
@@ -86,9 +86,9 @@
       "sha256": "e6151242201d8368a26b3c8fe11bfa00b3e4f41d3e9554b51f65b34b68273258"
     },
     {
-      "bytes": 76354,
+      "bytes": 76670,
       "path": "docs/specification/threat-model.md",
-      "sha256": "ce4ef351411bab71c646326e20766ae1f578081e3693aa036ac103948af4f079"
+      "sha256": "8866bfa88f56aa705e6fe4b1020225554579a5ab955cabc04a372f1f0a48288f"
     },
     {
       "bytes": 29037,
@@ -96,9 +96,9 @@
       "sha256": "252f9680a55d65e12a025b19f6011e781d8a02cc56b912b2ecaa9a7b43a9687b"
     },
     {
-      "bytes": 27289,
+      "bytes": 27682,
       "path": "docs/specification/trust-root.md",
-      "sha256": "071e3bb6d07858f756db6f00d67af4d0a172bce7ebce87bc0aec5639c134db30"
+      "sha256": "ff52c173c5b9303ca5a450829bdf3667e112d089ff33ad725a762d27cdc66e03"
     },
     {
       "bytes": 25523,

@@ -4,11 +4,11 @@ Protocol release 0.1 is a specification preview (Alpha). Its public API is not s
 change before 1.0.0, and no independent cryptographic review of the protocol or of its reference
 verifiers has been done.
 
-The protocol and both reference verifiers are maintained by one person, with the help of AI tools.
-The release is not presented as fit for production use or for decisions of real value, and the
-verifiers of release 0.1 do not check anchoring or transparency, nor whether the evidence is true
-or a value is right.
-
+The protocol and both reference verifiers are maintained by one person. The specification, the
+schemas package, both reference verifiers, their tools and their tests were written by the
+maintainer with the help of AI tools. The release is not presented as fit for production use or for
+decisions of real value, and the verifiers of release 0.1 do not check anchoring or transparency,
+nor whether the evidence is true or a value is right.
 
 This repository does not provide:
 
