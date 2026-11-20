@@ -1,8 +1,7 @@
 """The views of a document that carries status blocks.
 
-A status block keeps the text that holds while the repositories are private, with the text a
-published copy carries instead in a comment beside it. The release copy swaps each block for its
-public text, so a published copy has no block left.
+A status block holds text that a published copy of a document replaces, with the published text
+in a comment beside it. A published copy has no block left: its text is its only view.
 
 Not a test module: pytest collects test_*.py, and this is imported by them.
 """

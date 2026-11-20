@@ -59,6 +59,9 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   absence a report waits, and the 90 days count from the day it is received. The 90 days follow
   Google Project Zero's disclosure deadline, and the process is based on ISO/IEC 29147 and
   ISO/IEC 30111.
+- `tests/test_introduction_claims.py`: the names of unpublished work that the test refuses are
+  held as SHA-256 digests, so that the test does not name them; the check is unchanged. The test
+  of the published `IMPLEMENTATIONS.md` is named for what it checks.
 
 ### Security
 - `SECURITY.md` and `threat-model.md` §15 of the protocol: the private key of the demo
