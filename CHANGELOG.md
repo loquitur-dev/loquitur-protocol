@@ -4,7 +4,12 @@ All notable changes to `loquitur-protocol` are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project targets [semantic versioning](https://semver.org/spec/v2.0.0.html) once the public API stabilizes.
 
-## [Unreleased]
+## [0.1.1]
+
+A documentation release of the 0.1 preview. It corrects and adds text, and adds release and
+repository checks; it changes no rule, schema, reason-code catalog, vocabulary, corpus, vector
+or verifier behavior. The protocol release identifier is `loquitur-protocol-0.1.1`. `ERRATA.md`
+lists the errata of this release.
 
 ### Errata
 These corrections change the wording of the specification and of the contributor documents.
@@ -47,6 +52,8 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
 - `GOVERNANCE.md`, "Published text and errata": why a correction is a new release, where the
   errata are listed, and that a correction which changes what a normative sentence requires is
   a change and not an erratum. The rule was applied before; it was not written down here.
+- `reason-codes.md`, `threat-model.md` and `verdict-grounds.md`: their code citations resolve in
+  release `0.1.1` of `loquitur-verify-py` and `loquitur-schemas`, whose code is that of 0.1.0.
 
 ### Added
 - `README.md`: a section "How this project is built", the same in the four repositories.
@@ -66,6 +73,7 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   announced, that a breaking change gets a new protocol version and earlier vectors stay
   published, the gates of a profile's 1.0.0, and that nothing should be used for real assets
   before an independent review. The same text is in the four repositories.
+- `ERRATA.md`: the errata of each release, with the rule for what an erratum is.
 
 ### Changed
 - `SECURITY.md`: the response times are set for one maintainer with no deputy; during an
@@ -75,6 +83,10 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
 - `tests/test_introduction_claims.py`: the names of unpublished work that the test refuses are
   held as SHA-256 digests, so that the test does not name them; the check is unchanged. The test
   of the published `IMPLEMENTATIONS.md` is named for what it checks.
+- `introduction.md`: the release is identified as `loquitur-protocol-0.1.1`, as
+  `PROTOCOL_RELEASE.json`, `public_spec_manifest.json` and the requirements inventory now say.
+  The release set, the corpus and every normative artifact other than these identifiers are
+  those of 0.1.0.
 
 ### Security
 - `SECURITY.md` and `threat-model.md` §15 of the protocol: the private key of the demo

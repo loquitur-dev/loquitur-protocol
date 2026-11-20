@@ -15,7 +15,7 @@ This document serves as the security considerations of the specification
 > **Non-normative note on citations.** A citation of the form `<module>.py::<name>` names a
 > function, class or constant defined in `src/loquitur/verify/<module>.py` of
 > `loquitur-verify-py`, the reference implementation, which is a separate repository and not
-> part of this one. The citations resolve in release `0.1.0` of `loquitur-verify-py`. They name no line, so that they stay true of a later version for as
+> part of this one. The citations resolve in release `0.1.1` of `loquitur-verify-py`. They name no line, so that they stay true of a later version for as
 > long as the named definition does what they cite it for, and this repository's tests check each
 > of them against the source of a `loquitur-verify-py` checkout placed beside it, and that
 > checkout's version against the release named here. The citations are provenance and are not

@@ -8,7 +8,7 @@
     {
       "bytes": 4169,
       "path": "PROTOCOL_RELEASE.json",
-      "sha256": "d238a88a107ff5e09c2724672e0b15032af12a13ae0f6a196e81cb146659d279"
+      "sha256": "6f46b486284634fd086af629aee4f69cb486d6d72e2c4919c9b631599d4937f0"
     },
     {
       "bytes": 8629,
@@ -53,7 +53,7 @@
     {
       "bytes": 30747,
       "path": "docs/specification/introduction.md",
-      "sha256": "91ebac9d3a860d9ed6654ed28a369d7735251d8057eaade21b3d7048bb175405"
+      "sha256": "a8dfb3c68a4ab429a1111264fff5a8df73922afdd290b49890db7b03ee455c0b"
     },
     {
       "bytes": 8357,
@@ -63,7 +63,7 @@
     {
       "bytes": 23971,
       "path": "docs/specification/reason-codes.md",
-      "sha256": "703e6598d655f30ebb491d4641e84bf9ec01c2624bf4184f1576735aec0f4536"
+      "sha256": "e1d8f88f28e4fa3ea5cdafb61848e427074880439b81be0b813579e9e716b40d"
     },
     {
       "bytes": 10727,
@@ -88,7 +88,7 @@
     {
       "bytes": 75815,
       "path": "docs/specification/threat-model.md",
-      "sha256": "8385f371e4d7731aa7449f67aecef44ab452e669d04ae175f16b77a8085c8abb"
+      "sha256": "2922b87c50c6aeda8885fd69f0cc3553dcaf670437e6580bc7b6f0325003abbd"
     },
     {
       "bytes": 29037,
@@ -103,7 +103,7 @@
     {
       "bytes": 25575,
       "path": "docs/specification/verdict-grounds.md",
-      "sha256": "498db240fbcbf365ab71f814adfcab949aa34a36e949e4d802881a9e81fb03b5"
+      "sha256": "a225b515a01490f12ac1353077c8a3bcffa707afa407d2e452415d5dd3f321f2"
     },
     {
       "bytes": 11465,
