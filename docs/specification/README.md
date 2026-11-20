@@ -185,7 +185,10 @@ have mirrors: it has none. It is not a member of the conformance archive either.
 The path segment `/v1/` of a schema `$id` versions the schema family. A change that breaks an
 instance valid under a `v1` schema is published under a new segment, `/v2/`, and never under the
 same `$id`. An `$id` is an identifier, not a location: nothing promises that a document is hosted
-at it, and a validator is given the files of this repository and fetches nothing.
+at it, and a validator is given the files of this repository and fetches nothing. Like the domain
+prefixes of the signing messages ([`signing-envelope-v2.md`](signing-envelope-v2.md)), an `$id` is
+a fixed technical constant that identifies a format: it is not a trademark claim, and it does not
+change if the project's name changes.
 
 For the seven files of `schemas/` the tail of the `$id` is the file name. Three schema files do
 not follow that rule, and these are all of them:
