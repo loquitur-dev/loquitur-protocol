@@ -114,6 +114,8 @@ place.
   its files and its tag can no longer be changed.
 - A tag ruleset on `v*` that blocks updating and deleting a release tag, and lets only the
   maintainer create one.
+- Merge commits and squash merges turned off, so that a pull request is merged only by *Rebase
+  and merge*.
 
 ## Making a release
 

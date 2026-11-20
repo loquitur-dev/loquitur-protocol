@@ -109,8 +109,11 @@ a push or pull request for it. `git commit -s` adds the line:
 Signed-off-by: Your Name <your.email@example.com>
 ```
 
-A squash merge made in the GitHub web interface can drop the `Signed-off-by` trailer of the
-commits it combines: whoever merges adds the trailer back to the squashed commit's message.
+Pull requests are merged with *Rebase and merge* only; merge commits and squash merges are not
+used in this repository. A merge commit carries no sign-off of its own, and a squash merge repeats
+the sign-offs of the commits it combines and adds `Co-authored-by` lines, so neither keeps one
+sign-off per commit. A contributor who wants fewer commits combines them before the merge, each
+with a single sign-off.
 
 The sign-off certifies that the contributor wrote the change or otherwise has the right to
 submit it under the licenses the next section names. There is no separate contributor agreement.
