@@ -613,8 +613,15 @@ when that command exits with the report's `exit_code`.
 ## 8. Independent conformance oracle
 
 Loquitur conformance is not established by implementation agreement alone.
-The canonical corpus uses independent schema, canonical-JSON and report-invariant
-oracles, then observes Python and TypeScript consumers through black-box adapters.
+The canonical corpus uses schema, canonical-JSON and report-invariant oracles written from the
+specification without reading the implementations they judge: independent in the sense defined
+below, and written by the same maintainer as the implementations. It then observes Python and
+TypeScript consumers through black-box adapters. The oracles, and the remediation baseline below,
+are kept with the corpus source, which is not published: a reader can check the archive and its
+declarations (§1 and §2), not the oracles or the baseline. The word "independent" in the names of
+the profile `independent-conformance-oracle-v1` and of the values of
+`CONFORMANCE_ORACLE_POLICY.json` has the same sense; it does not mean that anyone other than the
+maintainer has reviewed them.
 A comparison of verification reports reads the members [`report-contract.md`](report-contract.md) §2
 makes normative: status, verdict, exit code, `outcome.reason`, the ordered error codes, the checks
 requested and established, the review reasons, the evaluation time and, when the trust registry was

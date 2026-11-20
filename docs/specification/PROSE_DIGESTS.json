@@ -36,9 +36,9 @@
       "sha256": "d239bc4ca74642e559751c3625421eea85e4c74583b2ab1f57df0992eb0b5cb7"
     },
     {
-      "bytes": 45959,
+      "bytes": 46568,
       "path": "docs/specification/conformance-testing.md",
-      "sha256": "96c9d5c7d5f4c652ff16176faa7abe9ec6bf0d4b91d9c5f334ab8b7cbe2d8615"
+      "sha256": "e4ac7f2b84393d74c433906e485099bc1d975c738bcec01eaa313ea00cd8d40a"
     },
     {
       "bytes": 4880,
@@ -86,9 +86,9 @@
       "sha256": "b037ea83987506e4472973e834a8a5e183684bf6be22880db350c6314016d767"
     },
     {
-      "bytes": 75091,
+      "bytes": 75131,
       "path": "docs/specification/threat-model.md",
-      "sha256": "d9a37a8072f6b3ec24348be6315a47c5a1918494106459c835f753f7586cd5a5"
+      "sha256": "9f2f809db133deae80f4117dedbf8a8d9ee4f617642677931f1ffd8ae901d9d8"
     },
     {
       "bytes": 29037,
