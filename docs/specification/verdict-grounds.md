@@ -12,7 +12,7 @@ schemas, with no access to any implementation.
 > `src/loquitur/schemas/verdict_grounds.py` in `loquitur-schemas`, a reference implementation,
 > which is a separate repository and not part of this one, in the form `<module>.py::<name>`,
 > and names the refusals each rule's check emits. The citations resolve in release `0.1.1` of
-> `loquitur-schemas`, once that repository is published, and name no line, and this
+> `loquitur-schemas` and name no line, and this
 > repository's tests check them against the source of a `loquitur-schemas` checkout placed beside
 > it, and that checkout's version against the release named here. The citations are not part of
 > the protocol: every rule is stated in §3 to §5 and can be implemented without opening them.
@@ -122,7 +122,7 @@ Each rule states what it requires, what it forbids, and what a conforming implem
 does when the rule is violated. The answer to the last question is the same for all seven
 and is stated once in §4: **reject**.
 
-### VG-1 — A verdict MUST cite its grounds
+### VG-1. A verdict MUST cite its grounds
 
 `reason_codes` MUST be present and MUST contain at least one entry. Entries MUST be
 unique.
@@ -143,7 +143,7 @@ validation, because a caller may reach the grounds check without having validate
 document first, and a rule enforced in only one of two places holds only when someone
 remembers to run the other.
 
-### VG-2 — Every cited code MUST be in the catalog
+### VG-2. Every cited code MUST be in the catalog
 
 Every entry of `reason_codes` MUST be a code defined by the reason-code catalog.
 
@@ -160,7 +160,7 @@ check (§5).
 A narrative renderer holds the same rule (§7): it does not skip an unrecognized code
 either.
 
-### VG-3 — The status MUST equal the status its grounds imply
+### VG-3. The status MUST equal the status its grounds imply
 
 `status` MUST equal the implied status defined in §2 (the status mapped from the maximum
 severity over the cited codes).
@@ -182,7 +182,7 @@ value can equal an implied status. An implementation SHOULD additionally reject 
 out-of-vocabulary value, with a diagnostic that says so, rather than reporting only that it
 contradicts the grounds: the two defects call for different fixes.
 
-### VG-4 — A `pass` MUST cite an affirmative ground
+### VG-4. A `pass` MUST cite an affirmative ground
 
 If `status` is `pass`, at least one cited code MUST have severity `info`.
 
@@ -198,7 +198,7 @@ on its own so that a `pass` without an affirmative ground gets its own diagnosti
 VG-3 in isolation: under VG-3 alone a `pass` could be reached by citing codes that carry no
 severity at all, or by resolving an empty maximum to `pass`.
 
-### VG-5 — A `pass` MUST report the checks it ran
+### VG-5. A `pass` MUST report the checks it ran
 
 If `status` is `pass`, `key_checks` MUST be present and non-empty.
 
@@ -222,7 +222,7 @@ Widening the dialect to express one conditional would put that cost on every fut
 implementation. The conditional is therefore a prose rule, and an implementer MUST enforce
 it outside schema validation.
 
-### VG-6 — Actionable codes MUST carry context
+### VG-6. Actionable codes MUST carry context
 
 Every cited code whose severity is `fail` or `review` MUST have at least one matching entry
 in `reason_context`: an entry whose `code` equals that cited code.
@@ -240,7 +240,7 @@ The context entry's non-`code` fields (`subject`, `observed`, `expected`, `windo
 optional, on purpose: a producer able to name only the code must still be able to report at all. A
 conforming producer SHOULD populate whichever of them the finding has.
 
-### VG-7 — Every context entry MUST name a code in the catalog
+### VG-7. Every context entry MUST name a code in the catalog
 
 Every `reason_context[].code` MUST be a code the catalog defines.
 
@@ -309,10 +309,10 @@ wrong. Each refusal is named by the identifier its message starts with.
 
 | Rule | Reference implementation | Refusals |
 | ---- | ------------------------ | -------- |
-| Severity ordering | `verdict_grounds.py::SEVERITY_ORDER` | — |
-| Severity-to-status map | `verdict_grounds.py::SEVERITY_TO_STATUS` | — |
-| Actionable severities | `verdict_grounds.py::STATUSES_REQUIRING_CONTEXT` | — |
-| Implied status | `verdict_grounds.py::max_severity`, `verdict_grounds.py::status_for_codes` | — |
+| Severity ordering | `verdict_grounds.py::SEVERITY_ORDER` | none |
+| Severity-to-status map | `verdict_grounds.py::SEVERITY_TO_STATUS` | none |
+| Actionable severities | `verdict_grounds.py::STATUSES_REQUIRING_CONTEXT` | none |
+| Implied status | `verdict_grounds.py::max_severity`, `verdict_grounds.py::status_for_codes` | none |
 | VG-1 | `verdict_grounds.py::verdict_grounds_errors` | `reason_codes_absent`, `reason_codes_duplicated` |
 | VG-2 | `verdict_grounds.py::verdict_grounds_errors` | `reason_code_not_in_catalog` |
 | VG-3 | `verdict_grounds.py::verdict_grounds_errors` | `verdict_outside_vocabulary`, `status_contradicts_grounds` |
@@ -320,7 +320,7 @@ wrong. Each refusal is named by the identifier its message starts with.
 | VG-5 | `verdict_grounds.py::verdict_grounds_errors` | `pass_without_key_checks` |
 | VG-6 | `verdict_grounds.py::verdict_grounds_errors` | `reason_context_missing` |
 | VG-7 | `verdict_grounds.py::verdict_grounds_errors` | `reason_context_code_not_in_catalog` |
-| VG-1 (schema half) | `schemas/verification_summary.schema.json`: `required`, `minItems`, `uniqueItems` | — |
+| VG-1 (schema half) | `schemas/verification_summary.schema.json`: `required`, `minItems`, `uniqueItems` | none |
 
 The module's own header docstring names the same seven rules, VG-1 to VG-7, and says that
 VG-1 alone also lives in the schema.

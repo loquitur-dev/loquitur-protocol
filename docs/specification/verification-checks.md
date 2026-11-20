@@ -71,7 +71,11 @@ Passing `structure` says nothing about whether the contents are true, consistent
 
 Every file digest recomputes to the value the manifest declares, and the manifest digest
 recomputes to the value the envelope declares. Answers *are these the bytes that were
-committed to*.
+committed to*. [`report-contract.md`](report-contract.md) §3.2 states the full condition: every
+per-check result of the bundle layers is `true`, P1, its canonical input hash and the envelope's
+links included, and none of the review reasons `bundle_reserved_member` to
+`offline_review_required` holds. The check is therefore not established when the bundle carries a
+reserved or undeclared member, or lacks the canonical input or the envelope.
 
 Digest self-consistency is not conformance: an object is trivially consistent with a
 digest computed over itself, so `integrity` is meaningful only above an established
@@ -143,7 +147,7 @@ is final, and when it became so, needs observation of the system that carries it
 
 ## 3. Two properties that constrain every check
 
-**`structure` to `authorization` are offline and complete.** Each is decidable from the bundle,
+**`structure` to `authorization` are offline.** Each is decidable from the bundle,
 the entry, the trust registry, the trust-root document and the operator's evaluation time in hand,
 with no network, no service and no dependency on the party that issued the evidence. That is the
 protocol's central claim, and it is why the offline checks stop at `authorization`:
@@ -151,7 +155,10 @@ protocol's central claim, and it is why the offline checks stop at `authorizatio
 checked from local files, as every check before them is. Freshness and finality, which both
 exist to establish, need observation from outside the files in hand, because both ask about
 something that happened elsewhere. A verifier that reported either from local files alone
-would be reporting a belief, not a check.
+would be reporting a belief, not a check. Offline, `authorization` is decided against the trust
+registry the operator supplied: a verifier cannot tell an older, correctly signed copy, in which a
+key since revoked is still `active`, from the current one ([`threat-model.md`](threat-model.md)
+§16).
 
 **Absence is not failure.** A report whose `checks_established` is
 `["structure","integrity","link"]` has not failed `authorization`. The distinction matters in both
@@ -179,9 +186,9 @@ do not perform it. A registry entry obtained by any means is evaluated from the 
 
 ### 4.2 Offline verification
 
-A verifier examines a private bundle or disclosed package without depending on any hosted
-service. Offline verification requires access to the private material, or to a registry entry
-supplied by the operator ([`registry-link.md`](registry-link.md)).
+A verifier examines a private bundle without depending on any hosted service, optionally with a
+registry entry, a trust registry, a trust-root document and an evaluation time the operator
+supplies ([`report-contract.md`](report-contract.md) §1).
 
 ### 4.3 Link verification
 
