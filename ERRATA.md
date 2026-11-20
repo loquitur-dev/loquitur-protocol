@@ -63,3 +63,37 @@ These correct the text of release 0.1.0.
   added to the informative references of `introduction.md` §10.2. The earlier sentence said
   that the CA never signs the SCT, which is false for an SCT embedded in a certificate: the
   CA signs the certificate that carries it.
+- `threat-model.md` §5: the runner branches on four cases, as `trust-root.md` §6 states; the
+  table adds the root whose window does not hold the evaluation time, which gives `REVIEW`
+  with `trust_root_outside_validity_window`. The earlier table listed three cases.
+- `threat-model.md` §1: the property under attack is that every run ends in a report or a
+  refusal of the invocation, never in a crash. The earlier sentence said that a verdict is
+  always produced, which a refused invocation or an internal error does not do.
+- `threat-model.md` §11: the runs of sections 7 and 11 are repeated by
+  `tests/test_threat_model_observations.py` of `loquitur-verify-py`.
+- `introduction.md` §11: where each reference verifier's reproduction of the corpus is run
+  from: `conformance-testing.md` section 7 for Python, a test of its repository that reads
+  `LOQUITUR_CORPUS_ROOTS` for TypeScript.
+- `canonicalization-and-hashing.md` §1: the two Python packages agree with each other because
+  they call the same `rfc8785` package; agreement with RFC 8785 is what the canonicalization
+  vectors check. The earlier sentence inferred agreement with RFC 8785 from the shared library.
+- `canonicalization-and-hashing.md` §6: what checks that both reference verifiers apply the
+  strict input rules, and that the safe-integer restriction is applied by every conforming
+  implementation. The earlier sentences said "identically" and "across all implementations".
+- `conformance-testing.md` §5: the commands of the section need the verifier repositories
+  checked out beside this one. The earlier sentence said they were to be published later.
+- `cryptographic-capabilities.md` §5: secp256k1 is chosen for compatibility with existing key
+  tooling, NIST SP 800-186 allows it for blockchain-related applications and ETSI TS 119 312
+  does not list it; both are added to `introduction.md` §10.2. The weaknesses this release
+  keeps include that no independent review of the profile has been done. The earlier sentence
+  said that issuers already have keys and libraries for the curve, with no source.
+- `trust-root.md` §2: the reason for gating only when roots are supplied no longer speaks of
+  existing arrangements, of which the specification names none.
+- `trust-root.md` §8, new and informative: why a root is a bare key and not an X.509
+  certificate, TUF metadata, a Sigstore identity or a W3C verifiable credential, and that this
+  version lacks the rollback protection of TUF. RFC 5280, TUF, Sigstore and the VC Data Model
+  2.0 are added to `introduction.md` §10.2.
+- `anchor-commitment.md` §3: a publication path that places identifiers in an anchoring record
+  does not produce a conforming anchor. The earlier sentence spoke of existing paths to be
+  retired, which the specification does not name.
+- `threat-model.md` §4 and §7: em dashes in headings are replaced by a period or a colon.

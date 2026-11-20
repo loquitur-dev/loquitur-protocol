@@ -32,9 +32,11 @@ The registry-entry signing surface in `loquitur-schemas` canonicalizes with
 RFC 8785 through the same implementation `loquitur-verify` uses, and applies the
 same acceptance filter. There is no second profile: RFC 8785 is the only
 canonical form this protocol defines, and no minimal-separator variant of it is
-accepted anywhere. Because both packages call one implementation, their output is
-byte-identical to RFC 8785. Implementers should treat RFC 8785 as the normative
-profile.
+accepted anywhere. Both Python packages canonicalize through the same third-party
+implementation, the `rfc8785` package, and apply the same acceptance filter, so their outputs
+agree with each other. Agreement with RFC 8785 itself is what the canonicalization vectors of the
+conformance corpus check ([`conformance-testing.md`](conformance-testing.md) §6, item 4).
+Implementers should treat RFC 8785 as the normative profile.
 
 ## 2. Digest and notation
 
@@ -160,8 +162,9 @@ precision-lossy number coercion) is non-conforming. A document that breaks a rul
 and unreadable, and is refused as [`bundle-objects.md`](bundle-objects.md) and
 [`report-contract.md`](report-contract.md) §5.3 state.
 
-These rules align the protocol's JSON input with I-JSON (RFC 7493) under RFC 8785, and the two
-reference verifiers apply them identically.
+These rules align the protocol's JSON input with I-JSON (RFC 7493) under RFC 8785. The
+strict-parsing vectors of the conformance corpus, and the maintainer's comparison of the two
+reference verifiers ([`threat-model.md`](threat-model.md) §17), check that both apply them.
 
 **Numbers are IEEE 754 binary64 values.** A JSON number is read as the binary64 value nearest to
 the number it spells, ties to even: the value RFC 8785 serializes. Every rule below and every
@@ -252,8 +255,8 @@ digits, is a valid spelling of a number, and the number is read by the two parag
 > magnitude is an integer beyond 2^53 - 1. This is deliberately stricter than
 > raw RFC 8785 (which would canonicalize them): for a financial-evidence
 > protocol every committed quantity must sit in the exactly-representable
-> range. The restriction is enforced identically across all implementations,
-> so it never causes a cross-implementation divergence.
+> range. Every conforming implementation applies the restriction, so it is not
+> a source of divergence between conforming implementations.
 
 ## 7. Comparing strings
 

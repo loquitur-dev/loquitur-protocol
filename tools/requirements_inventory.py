@@ -129,12 +129,12 @@ def section_id(heading: str) -> str:
     """The identifier of a section, from its heading without the leading #'s.
 
     A numbered section is its number ("6", "4.1"); a section named by an identifier of its own is
-    that identifier ("A1", "VG-1"); any other section is its title.
+    that identifier ("A1", "VG-1"), followed by a period or a dash; any other section is its title.
     """
     match = re.match(r"(?P<number>[0-9]+(?:\.[0-9]+)*)\.?\s", heading + " ")
     if match:
         return match.group("number")
-    match = re.match(r"(?P<name>[A-Z]+-?[0-9]+)\s+[—-]", heading)
+    match = re.match(r"(?P<name>[A-Z]+-?[0-9]+)(?:\.\s|\s+[—-])", heading)
     if match:
         return match.group("name")
     return heading.strip()

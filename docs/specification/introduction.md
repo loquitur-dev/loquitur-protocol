@@ -397,11 +397,25 @@ It answers the questions of RFC 6973 section 7 from what that part and
   https://www.rfc-editor.org/rfc/rfc6979.
 - [RFC 6962] Laurie, B., Langley, A., and E. Kasper, "Certificate Transparency", RFC 6962,
   June 2013, https://www.rfc-editor.org/rfc/rfc6962.
+- [NIST SP 800-186] Chen, L., Moody, D., Regenscheid, A., Robinson, A., and K. Randall,
+  "Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters",
+  NIST Special Publication 800-186, February 2023, https://doi.org/10.6028/NIST.SP.800-186.
+- [ETSI TS 119 312] ETSI, "Electronic Signatures and Trust Infrastructures (ESI); Cryptographic
+  Suites", ETSI TS 119 312 V1.5.1, December 2024,
+  https://www.etsi.org/deliver/etsi_ts/119300_119399/119312/01.05.01_60/ts_119312v010501p.pdf.
 - [Wycheproof] Project Wycheproof, test vectors for cryptographic libraries,
   https://github.com/C2SP/wycheproof.
 - [RFC 3161] Adams, C., Cain, P., Pinkas, D., and R. Zuccherato, "Internet X.509 Public Key
   Infrastructure Time-Stamp Protocol (TSP)", RFC 3161, August 2001,
   https://www.rfc-editor.org/rfc/rfc3161.
+- [RFC 5280] Cooper, D., Santesson, S., Farrell, S., Boeyen, S., Housley, R., and W. Polk,
+  "Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL)
+  Profile", RFC 5280, May 2008, https://www.rfc-editor.org/rfc/rfc5280.
+- [TUF] The Update Framework, "The Update Framework Specification", version 1.0.37,
+  https://theupdateframework.github.io/specification/latest/.
+- [Sigstore] Sigstore, "Security Model", https://docs.sigstore.dev/about/security/.
+- [VC Data Model 2.0] W3C, "Verifiable Credentials Data Model v2.0", W3C Recommendation,
+  15 May 2025, https://www.w3.org/TR/vc-data-model-2.0/.
 - [eIDAS] Regulation (EU) No 910/2014 of the European Parliament and of the Council on electronic
   identification and trust services for electronic transactions in the internal market, as amended
   by Regulation (EU) 2024/1183, https://eur-lex.europa.eu/eli/reg/2014/910/oj.
@@ -416,8 +430,10 @@ Two implementations of the verifier role were written for release 0.1, one in Py
 TypeScript, separately against this specification and by the same maintainer. Both reproduce every
 binding run of the conformance corpus that `CONFORMANCE_LOCK.json` pins, except where
 [`conformance-testing.md`](conformance-testing.md) section 6 lets an implementation declare a
-narrower intake. Agreement of two implementations by one author is evidence that the text can be
-implemented as written; it is not
+narrower intake. For the Python verifier, [`conformance-testing.md`](conformance-testing.md) section
+7 gives the command and its result. For the TypeScript verifier, a test of its repository runs every
+declared run of each corpus root that `LOQUITUR_CORPUS_ROOTS` names, and skips without it. Agreement
+of two implementations by one author is evidence that the text can be implemented as written; it is not
 independent evidence that the text is right.
 
 `IMPLEMENTATIONS.md` at the root of this repository is the record of the implementations known to

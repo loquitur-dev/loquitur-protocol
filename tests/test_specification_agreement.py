@@ -172,7 +172,7 @@ def test_the_envelope_metadata_is_stated_to_be_unauthenticated() -> None:
         "A relying party MUST NOT treat a member of the envelope other than its three links as authorized by the issuer"
         in section
     )
-    adversary = " ".join(_between(_text("threat-model.md"), "### A3 ", "### A4 ").split())
+    adversary = " ".join(_between(_text("threat-model.md"), "### A3. ", "### A4. ").split())
     assert "The envelope is the same case inside the bundle." in adversary
 
 

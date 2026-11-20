@@ -57,7 +57,8 @@ holding an authorized key could have produced it. This is protected conditionall
 the subject of section 5, and it is the single most important limit in this document.
 
 **The verifier process itself.** A bundle is attacker-supplied input processed on a
-counterparty's machine. The property under attack is that a verdict is always produced,
+counterparty's machine. The property under attack is that every run ends in a report or a refusal
+of the invocation, never in a crash,
 and that no path derived from attacker-controlled bytes resolves outside the extraction
 directory. (The registry entry, the trust registry and the trust root are paths the *caller* names,
 and are read wherever the caller says; that is the caller's choice, not the bundle's.) This is
@@ -154,7 +155,7 @@ computation at all.
 
 Five, named by what they control.
 
-### A1 — An issuer who tampers with evidence after issuance
+### A1. An issuer who tampers with evidence after issuance
 
 **Capability.** Holds the bundle and the entry it already published. Can rewrite any
 bundle file, add or remove files, and recompute every digest inside the bundle, because
@@ -201,7 +202,7 @@ it (`manifest_files: false`). A projection is a statement about the projected ke
 about nothing else. `ik: []` is refused rather than assigned a meaning, because a
 projection over no keys commits to nothing ([`bundle-objects.md`](bundle-objects.md) §3).
 
-### A2 — An issuer who mints the entire trust chain
+### A2. An issuer who mints the entire trust chain
 
 **Capability.** Generates its own signing key, writes a trust registry authorizing that
 key for whatever issuer identity, asset type and workflow it likes, signs a registry entry
@@ -258,7 +259,7 @@ issuer identifier corresponds to a real-world legal entity; the report says so i
 `issuer_real_world_identity_not_verified_beyond_supplied_trust_registry`
 (`trust_registry.py::verify_registry_entry_trust`).
 
-### A3 — A party who alters a bundle in transit
+### A3. A party who alters a bundle in transit
 
 **Capability.** Full read/write over the bundle and the entry as they move between issuer
 and counterparty. Cannot forge an issuer signature. Can, however, rewrite any unsigned
@@ -302,7 +303,7 @@ same evaluation time, with the same trust registry and trust-root document, by d
 replayability is the point), which means an interceptor's copy is as good as the original.
 Confidentiality of disclosed evidence is entirely outside the protocol.
 
-### A4 — A malicious bundle author attacking the verifier
+### A4. A malicious bundle author attacking the verifier
 
 **Capability.** Authors the archive bytes with no constraint whatsoever. Wants the
 verifier process to read or write outside its extraction directory, to consume unbounded
@@ -332,7 +333,7 @@ calls the verifier ([`bundle-objects.md`](bundle-objects.md) §5). The gates are
 a member that passes them is safe to write into a temporary directory, and is not thereby trusted
 evidence ([`bundle-objects.md`](bundle-objects.md) §5).
 
-### A5 — A party who relies on a verdict for more than it says
+### A5. A party who relies on a verdict for more than it says
 
 **Capability.** No technical capability at all. Reads `PASS`, or exit code 0, and treats it
 as a statement the protocol never made: that an asset is worth what a document says, that
@@ -387,13 +388,14 @@ the registry.
    without a root there is nothing to check either against, but it means the status must be read as
    *not evaluated for authenticity*, never as *signature checked and found acceptable*.
 
-3. The runner branches on three cases ([`trust-root.md`](trust-root.md) §6):
+3. The runner branches on four cases ([`trust-root.md`](trust-root.md) §6):
 
-   | caller supplied roots | root verified | outcome |
+   | caller supplied roots | root authentication | outcome |
    | --- | --- | --- |
-   | no | — | review reason `trust_registry_root_not_pinned` → `REVIEW`, exit 2 |
-   | yes | no | error `trust_registry_root_not_authenticated` → `FAIL`, exit 1 |
-   | yes | yes | no downgrade; `PASS` if everything else holds, exit 0 |
+   | no | none | review reason `trust_registry_root_not_pinned` → `REVIEW`, exit 2 |
+   | yes | stops at a failure row | error `trust_registry_root_not_authenticated` → `FAIL`, exit 1 |
+   | yes | the matched root's window does not hold the evaluation time | review reason `trust_root_outside_validity_window` → `REVIEW`, exit 2 |
+   | yes | `ROOT_SIGNATURE_VALID` | no downgrade; `PASS` if everything else holds, exit 0 |
 
    A review reason makes the run `OFFLINE_REVIEW` unless a failure holds, and `authorization`
    is then absent from `checks_established` ([`report-contract.md`](report-contract.md) §3). The
@@ -517,7 +519,7 @@ where it was computed is not one.
 
 ---
 
-## 7. The verifier as target — observed outcomes
+## 7. The verifier as target: observed outcomes
 
 Every row below was produced by running the Python reference verifier, which reads archives,
 against a purpose-built hostile input. All are `OFFLINE_FAIL` / exit 1; none produced a
@@ -732,6 +734,12 @@ with hostile inputs and self-minted
 trust material generated for the purpose. Each row names one run, the input it was given and
 what it produced. Every run that requests `authorization` passes `--evaluation-time
 2026-05-10T00:00:00Z` unless its row says it does not.
+
+`tests/test_threat_model_observations.py` of `loquitur-verify-py` repeats every row of section 7
+and of this section, building the hostile inputs and minting the keys at test time, and fails when
+a row and its run disagree. It reads this document from a checkout of this repository beside it,
+and skips without one.
+
 
 Where a row counts inputs rather than naming one, the number is the number the suite that
 runs them has: a check of this repository compares the hostile-input count with §7's table,
