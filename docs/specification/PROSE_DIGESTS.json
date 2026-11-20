@@ -21,9 +21,9 @@
       "sha256": "10363b63642070e86d6c7bfa3521cb1f6c05e002d4f1591cf9015fe85b71f50d"
     },
     {
-      "bytes": 7230,
+      "bytes": 7176,
       "path": "docs/specification/anchor-commitment.md",
-      "sha256": "57cac260da342df9683f02bac6096d9a07b8e728c8057dfcd22b6f3ae9598b24"
+      "sha256": "cc2cd533726bab3b7299d3fa76886732d27a851a42c6d65d45c53802fd706557"
     },
     {
       "bytes": 47981,
@@ -31,19 +31,19 @@
       "sha256": "3033d73966251361f189dda192d0dba2706c1f166ef775bf32592a48347a044f"
     },
     {
-      "bytes": 20134,
+      "bytes": 20530,
       "path": "docs/specification/canonicalization-and-hashing.md",
-      "sha256": "d239bc4ca74642e559751c3625421eea85e4c74583b2ab1f57df0992eb0b5cb7"
+      "sha256": "178c66e4504300c91903e6f9bca73e085ad2c0ddb6a91ee4bafee75c15c6b744"
     },
     {
       "bytes": 46568,
       "path": "docs/specification/conformance-testing.md",
-      "sha256": "e4ac7f2b84393d74c433906e485099bc1d975c738bcec01eaa313ea00cd8d40a"
+      "sha256": "a6d0094e401dd8d131d2d78f8bcfad132d9076aa4b7771b1f34196b8b495a0e4"
     },
     {
-      "bytes": 4880,
+      "bytes": 5340,
       "path": "docs/specification/cryptographic-capabilities.md",
-      "sha256": "728ebdc7f1ff9dadf8f2dfe9af5a727cb8f704833cb3eb6d93fbabfe3dd297b3"
+      "sha256": "d99d284151ddf249e13a47a7b13d34c4bc07f2d4eb94934040dac4501fd7fa07"
     },
     {
       "bytes": 74560,
@@ -51,9 +51,9 @@
       "sha256": "91120edb87c5e7b14dee4a052510708e90d5b66b42028611f3c182e686e0129c"
     },
     {
-      "bytes": 30891,
+      "bytes": 32318,
       "path": "docs/specification/introduction.md",
-      "sha256": "2235d367510c143e6d24fb7c80171f04fba95bc08381e4f3472d9782abe3ce26"
+      "sha256": "f52772d7fd0cbb0bf1abe837b0ecf1eac672f404794b9d00284e5c59b9019368"
     },
     {
       "bytes": 8357,
@@ -86,9 +86,9 @@
       "sha256": "b037ea83987506e4472973e834a8a5e183684bf6be22880db350c6314016d767"
     },
     {
-      "bytes": 75815,
+      "bytes": 76354,
       "path": "docs/specification/threat-model.md",
-      "sha256": "2922b87c50c6aeda8885fd69f0cc3553dcaf670437e6580bc7b6f0325003abbd"
+      "sha256": "ce4ef351411bab71c646326e20766ae1f578081e3693aa036ac103948af4f079"
     },
     {
       "bytes": 29037,
@@ -96,9 +96,9 @@
       "sha256": "252f9680a55d65e12a025b19f6011e781d8a02cc56b912b2ecaa9a7b43a9687b"
     },
     {
-      "bytes": 24624,
+      "bytes": 27289,
       "path": "docs/specification/trust-root.md",
-      "sha256": "9ab4743cf131caba98dca8c8c4fc5b40a886084511673b47963e17c2db1999a2"
+      "sha256": "071e3bb6d07858f756db6f00d67af4d0a172bce7ebce87bc0aec5639c134db30"
     },
     {
       "bytes": 25575,

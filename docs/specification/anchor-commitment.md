@@ -64,9 +64,9 @@ digest of signed bytes is a commitment to a document; an identifier is a publica
 a subject. The first is the mechanism; the second is a disclosure that cannot be walked
 back.
 
-Existing publication paths that place identifiers or locators in an anchoring record do not
-produce a conforming anchor under this rule, and must be retired before anchoring is enabled. The
-rule names no implementation: which implementations it affects is an operator's matter.
+A publication path that places identifiers or locators in an anchoring record does not produce a
+conforming anchor under this rule. The rule names no implementation: which implementations it
+affects is an operator's matter.
 
 ## 4. Absence and presence
 

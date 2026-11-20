@@ -260,8 +260,8 @@ trust registry is one of those; the corpus declares no label of its own.
 
 ## 5. How the reference verifiers are run over the corpus
 
-The verifiers are separate repositories, `loquitur-verify-py` and `loquitur-verify-ts`, published
-after this one. Until they are, the commands of this section cannot be run from this repository
+The verifiers are separate repositories, `loquitur-verify-py` and `loquitur-verify-ts`. Where they
+are not checked out beside this repository, the commands of this section cannot be run from it
 alone; the pinned corpus and its lock can still be checked with the commands of sections 1 and 2.
 
 The corpus's gates run each reference verifier through an adapter, a small program that turns
