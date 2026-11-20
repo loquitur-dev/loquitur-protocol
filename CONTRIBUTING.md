@@ -110,11 +110,14 @@ a push or pull request for it. `git commit -s` adds the line:
 Signed-off-by: Your Name <your.email@example.com>
 ```
 
-Pull requests are merged with *Rebase and merge* only; merge commits and squash merges are not
-used in this repository. A merge commit carries no sign-off of its own, and a squash merge repeats
-the sign-offs of the commits it combines and adds `Co-authored-by` lines, so neither keeps one
-sign-off per commit. A contributor who wants fewer commits combines them before the merge, each
-with a single sign-off.
+Dependabot's commits are the exception: they carry Dependabot's own sign-off line, whose
+address is not that of their author, and the maintainer reads each of them before it is merged.
+
+Pull requests are merged with *Rebase and merge* only; merge commits and squash merges are not used
+in this repository. A merge commit carries no sign-off of its own, and a squash merge can repeat the
+sign-offs of the commits it combines and can add `Co-authored-by` lines, so neither keeps one
+sign-off per commit. A contributor who wants fewer commits combines them before the merge, each with
+a single sign-off.
 
 The sign-off certifies that the contributor wrote the change or otherwise has the right to
 submit it under the licenses the next section names. There is no separate contributor agreement.
@@ -132,5 +135,6 @@ without any additional terms or conditions:
 - any other change is dual licensed under the Apache License, Version 2.0 (`LICENSE-APACHE`) or
   the MIT license (`LICENSE-MIT`), at the recipient's option.
 
-Every commit carries the Developer Certificate of Origin sign-off described above. Copyright and
+Every commit carries the Developer Certificate of Origin sign-off described above, except
+Dependabot's. Copyright and
 licensing are as `NOTICE` states them.

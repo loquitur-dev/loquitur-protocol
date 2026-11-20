@@ -28,6 +28,9 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   no difference between them is stated.
 - `CONTRIBUTING.md` and `docs/maintainers/releasing.md`: pull requests are merged with
   *Rebase and merge* only. The earlier text described repairing the sign-off of a squash merge.
+- `CONTRIBUTING.md` and `README.md`: Dependabot's commits carry Dependabot's own sign-off line,
+  whose address is not that of their author, and the maintainer reads each before it is merged.
+  The earlier text said that every commit carries a sign-off matching its author.
 - `introduction.md` §12, `README.md`, `IMPLEMENTATIONS.md` and the generated
   `docs/traceability/README.md`: the specification, the schemas package, both reference
   verifiers, their tools and their tests were written by the maintainer with the help of AI
@@ -44,8 +47,11 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
 - `conformance-testing.md` §8: the oracles are independent only in the sense that section
   defines, written from the specification without reading the implementations, by the same
   maintainer; they and the remediation baseline are kept with the corpus source, which is not
-  published. The names `independent-conformance-oracle-v1` and the values of
-  `CONFORMANCE_ORACLE_POLICY.json` are unchanged.
+  published. `release_posture` in `public_spec_manifest.json` now says the same. The names
+  `independent-conformance-oracle-v1`, the values of `CONFORMANCE_ORACLE_POLICY.json`, the
+  status values that begin with `independent-conformance-oracle` and the `current_enforcement`
+  value of each repository's `CONFORMANCE_CONSUMER.json` are unchanged, and use the word in the
+  sense §8 defines.
 - `threat-model.md` §17: the conformance corpus is the author's own and is not an outside
   reference. The earlier sentence listed it among the references that do not come from the
   author.
@@ -61,7 +67,8 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   CA signs the certificate that carries it.
 - `threat-model.md` §5: the runner branches on four cases, as `trust-root.md` §6 states; the
   table adds the root whose window does not hold the evaluation time, which gives `REVIEW`
-  with `trust_root_outside_validity_window`. The earlier table listed three cases.
+  with `trust_root_outside_validity_window`, and its `PASS` row requires an evaluation time, as
+  the table of `trust-root.md` §6 does. The earlier table listed three cases.
 - `threat-model.md` §1: the property under attack is that every run ends in a report or a
   refusal of the invocation, never in a crash. The earlier sentence said that a verdict is
   always produced, which a refused invocation or an internal error does not do.
@@ -102,10 +109,10 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
 - `verification-checks.md` §4.2: offline verification examines a private bundle, optionally
   with the inputs `report-contract.md` §1 lists. The earlier text spoke of a "disclosed
   package", which no part defines.
-- `reason-codes.md` §3: a coordinated change updates the three schema enums, not two. A new
-  paragraph states that before the first publication `LCP-0001` and `LCP-0009` changed the set
-  of `loquitur.reason_codes.v1` without a new identifier, and that the rule binds every change
-  after release 0.1.0; `docs/change-proposals.md` records the exception of `LCP-0009`. The
+- `reason-codes.md` §3: a coordinated change updates the three schema enums, not two. A
+  non-normative note states that before the first publication `LCP-0001` and `LCP-0009` changed
+  the set of `loquitur.reason_codes.v1` without a new identifier, and `docs/change-proposals.md`
+  records both. The
   description of `catalog_version` in the catalog schema is unchanged in this release.
 - `reason-codes.md` §5: "the guarantee" is now "the property".
 - `reason-codes.md` and `verdict-grounds.md`, notes on citations: the words "once that
@@ -122,9 +129,10 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   or through a private channel agreed with the maintainer. The earlier text spoke of a "secure
   reporting channel", which `SECURITY.md` does not offer.
 - `docs/preview-limitations.md`: the protocol and both reference verifiers are maintained by one
-  person with the help of AI tools, the release is not presented as fit for production use or
-  for decisions of real value, and the verifiers do not check anchoring, transparency, the truth
-  of the evidence or the correctness of a value.
+  person, the specification, the schemas package, both reference verifiers, their tools and their
+  tests were written by the maintainer with the help of AI tools, the release is not presented as
+  fit for production use or for decisions of real value, and the verifiers do not check anchoring,
+  transparency, the truth of the evidence or the correctness of a value.
 - `IMPLEMENTATIONS.md`: neither package is published on PyPI or npm, so a package found there
   under either name is not one of these.
 - `docs/maintainers/REPOSITORY_LAYOUT.md`: the root JSON files are contract and governance data
@@ -156,24 +164,35 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   published, the gates of a profile's 1.0.0, and that nothing should be used for real assets
   before an independent review. The same text is in the four repositories.
 - `ERRATA.md`: the errata of each release, with the rule for what an erratum is.
+- `CITATION.cff`, so that GitHub offers a citation of the repository: it names this release,
+  says that the specification prose is under CC-BY-4.0 and every other file under MIT OR
+  Apache-2.0, and carries the release date once the release is tagged.
+  `tests/test_citation_file.py` holds its version to `PROTOCOL_RELEASE.json` and its date to the
+  heading of the release in this changelog.
 
 ### Changed
 - `SECURITY.md`: the response times are set for one maintainer with no deputy; during an
   absence a report waits, and the 90 days count from the day it is received. The 90 days follow
   Google Project Zero's disclosure deadline, whose policy page is linked with the date it was
   read, and the process is based on ISO/IEC 29147 and ISO/IEC 30111.
+- `SECURITY.md`: reports about the websites loquitur.dev and docs.loquitur.dev are made to this
+  repository by the same channels, and follow the same process and response times.
 - `tests/test_introduction_claims.py`: the names of unpublished work that the test refuses are
-  held as SHA-256 digests, so that the test does not name them; the check is unchanged. The test
+  held as SHA-256 digests rather than spelled out; the check is unchanged. The test
   of the published `IMPLEMENTATIONS.md` is named for what it checks.
 - `introduction.md`: the release is identified as `loquitur-protocol-0.1.1`, as
   `PROTOCOL_RELEASE.json`, `public_spec_manifest.json` and the requirements inventory now say.
   The release set, the corpus and every normative artifact other than these identifiers are
-  those of 0.1.0.
+  those of 0.1.0, so the `CONFORMANCE_CONSUMER.json` of `loquitur-schemas`, `loquitur-verify-py`
+  and `loquitur-verify-ts` 0.1.1 still name `loquitur-protocol-0.1.0` and the release set
+  `loquitur-release-set-0.1.0`.
 
 ### Security
 - `SECURITY.md` and `threat-model.md` §15 of the protocol: the private key of the demo
   issuer key `demo-key-1` is in the public history of `loquitur-schemas`; the key is treated
-  as compromised, is retired and must never be trusted for anything.
+  as compromised, is retired and must never be trusted for anything. The example of the
+  trust-registry schema still lists it as `active`, as release 0.1.0 published it, since a
+  documentation release changes no schema; release 0.2 is planned to list it as `revoked`.
 
 ## [0.1.0] - 2026-10-20
 

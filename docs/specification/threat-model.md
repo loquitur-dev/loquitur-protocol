@@ -395,7 +395,7 @@ the registry.
    | no | none | review reason `trust_registry_root_not_pinned` → `REVIEW`, exit 2 |
    | yes | stops at a failure row | error `trust_registry_root_not_authenticated` → `FAIL`, exit 1 |
    | yes | the matched root's window does not hold the evaluation time | review reason `trust_root_outside_validity_window` → `REVIEW`, exit 2 |
-   | yes | `ROOT_SIGNATURE_VALID` | no downgrade; `PASS` if everything else holds, exit 0 |
+   | yes | `ROOT_SIGNATURE_VALID` | no downgrade; `PASS` if everything else holds and an evaluation time was supplied, exit 0 |
 
    A review reason makes the run `OFFLINE_REVIEW` unless a failure holds, and `authorization`
    is then absent from `checks_established` ([`report-contract.md`](report-contract.md) §3). The
@@ -919,8 +919,11 @@ demo issuer key that the example of `schemas/trust_registry.schema.json` lists a
 the public history of the `loquitur-schemas` repository. Anyone can sign with it, so a signature
 made with it shows nothing about who made it. It is treated as compromised and is retired: it must
 never be trusted for anything, and no trust registry or trust-root document an operator supplies
-should list it as `active`. The schema example keeps it only as a key whose window ended before
-that registry takes effect, so no evaluation time inside the registry's window finds it in force.
+should list it as `active`. The example of the schema, as release 0.1.0 published it, still lists it
+with the status `active`, with a window that ends one second before that example registry takes
+effect, so no evaluation time inside the registry's window finds it in force. A documentation
+release changes no schema, so the example stays so in release 0.1.1; release 0.2 is planned to list
+the key as `revoked`. The example entry is not to be copied into a trust registry.
 
 **What a relying party loses.** A verdict reflects the trust material supplied to the run and
 nothing newer. A compromise that the operator's copy of a trust registry or of the trust-root

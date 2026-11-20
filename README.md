@@ -37,9 +37,11 @@ in section 12 of [`introduction.md`](docs/specification/introduction.md). What m
   were written by the maintainer with the help of AI tools; the maintainer's own testing, the
   conformance corpus included, is internal verification, not an audit.
 - The maintainer reads every change before it is merged and is responsible for it. Each commit
-  carries the maintainer's Developer Certificate of Origin sign-off, which records that
-  responsibility, and uses the no-reply address GitHub gives the maintainer's account, so that no
-  personal address is published.
+  the maintainer makes carries the maintainer's Developer Certificate of Origin sign-off, which
+  records that responsibility, and uses the no-reply address GitHub gives the maintainer's
+  account, so that no personal address is published. A commit made by Dependabot, which proposes
+  updates of pinned dependencies, carries Dependabot's own sign-off instead, and is merged only
+  after the maintainer has read it.
 - Continuous integration runs the tests and checks of each repository on every pull request and on
   every push to the default branch.
 - Canonical JSON is produced by third-party implementations of RFC 8785: the `rfc8785` package in
@@ -176,4 +178,4 @@ Unless you explicitly state otherwise, any contribution you intentionally submit
 this repository, as defined in the Apache License, Version 2.0, is licensed as the file it changes:
 the specification prose under CC BY 4.0, and everything else dual licensed as above, without any
 additional terms or conditions. Every commit carries the Developer Certificate of Origin sign-off
-that [`CONTRIBUTING.md`](CONTRIBUTING.md) describes.
+that [`CONTRIBUTING.md`](CONTRIBUTING.md) describes, except Dependabot's, as it says.

@@ -202,10 +202,10 @@ defined.
   object is what lets a consumer detect that it is reading an object produced against a vocabulary
   it does not hold.
 
-Before the first publication the set of `loquitur.reason_codes.v1` changed without a new
-identifier: `LCP-0001` added the `authorization` codes, and `LCP-0009` added the `vocabulary` codes
-and removed the six chain codes ([`docs/change-proposals.md`](../change-proposals.md)). The rule
-above binds every change after release 0.1.0.
+> **Non-normative note.** Before the first publication, two change proposals changed the set of
+> `loquitur.reason_codes.v1` without a new identifier: `LCP-0001` added the `authorization` codes,
+> and `LCP-0009` added the `vocabulary` codes and removed the six chain codes.
+> [`docs/change-proposals.md`](../change-proposals.md) records both and why.
 
 Three version notions meet here, and none stands for another:
 

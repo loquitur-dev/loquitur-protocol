@@ -64,13 +64,13 @@ conforms to the earlier outcomes and a second profile would have frozen a defect
 The profile keeps its class and its status. After the first publication the rule of the class holds
 without exception, and a change to an outcome of the profile is made by a new profile.
 
-## A vocabulary identifier kept once, before publication
+## A vocabulary identifier kept before publication
 
-**`LCP-0009` changed the set of reason codes without minting a new vocabulary identifier.** It added
-the `vocabulary` codes and removed six chain codes under `loquitur.reason_codes.v1`, which
-`reason-codes.md` §3 does not admit. This is an exception, made once and recorded here: no object,
-verifier or corpus of release 0.1.0 had been published when it was made. After the first
-publication the rule of `reason-codes.md` §3 holds without exception.
+**`LCP-0001` and `LCP-0009` changed the set of reason codes without minting a new vocabulary
+identifier.** `LCP-0001` added the `authorization` codes, and `LCP-0009` added the `vocabulary`
+codes and removed six chain codes, under `loquitur.reason_codes.v1`, which `reason-codes.md` §3
+does not admit. These are the two exceptions, recorded here: no object, verifier or corpus of
+release 0.1.0 had been published when either was made.
 
 ## Two classes this register corrects
 
