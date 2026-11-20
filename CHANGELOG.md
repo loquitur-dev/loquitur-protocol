@@ -44,6 +44,9 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
 - `threat-model.md` §17: the conformance corpus is the author's own and is not an outside
   reference. The earlier sentence listed it among the references that do not come from the
   author.
+- `GOVERNANCE.md`, "Published text and errata": why a correction is a new release, where the
+  errata are listed, and that a correction which changes what a normative sentence requires is
+  a change and not an erratum. The rule was applied before; it was not written down here.
 
 ### Added
 - `README.md`: a section "How this project is built", the same in the four repositories.

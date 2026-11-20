@@ -32,7 +32,12 @@ Changes to public protocol semantics require:
 ## Published text and errata
 
 The text of a published release never changes. A correction ships in a patch release, and the
-changelog lists it as an erratum of the release it corrects.
+changelog lists it as an erratum of the release it corrects. Release tags and their files are
+immutable and the specification is cited by its bytes, so a correction is a new release rather
+than an edit. `ERRATA.md` lists the errata of each release. An erratum only describes better what
+the release already requires or does. A correction that changes what a normative sentence
+requires, or a schema, the reason-code catalog, a vocabulary, the corpus, a vector or the
+behavior of a verifier, is not an erratum: it is a change under the classes below.
 
 ## Boundary discipline
 
