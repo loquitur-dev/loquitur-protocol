@@ -170,7 +170,8 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   `tests/test_citation_file.py` holds its version to `PROTOCOL_RELEASE.json` and its date to the
   heading of the release in this changelog.
 - `docs/maintainers/releasing.md`: the order in which the four repositories are merged and
-  tagged in a release made together, and the sibling checks that fail until all four are merged.
+  tagged in a release made together, and which runs of that order can still read a sibling of
+  the earlier release.
 
 ### Changed
 - `SECURITY.md`: the response times are set for one maintainer with no deputy; during an
@@ -188,6 +189,13 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   those of 0.1.0, so the `CONFORMANCE_CONSUMER.json` of `loquitur-schemas`, `loquitur-verify-py`
   and `loquitur-verify-ts` 0.1.1 still name `loquitur-protocol-0.1.0` and the release set
   `loquitur-release-set-0.1.0`.
+- `.github/workflows/ci.yml`, the `siblings` job: each sibling is checked out at a full commit
+  SHA that the job names before the checkout and checks after it: on a tag, the sibling's tag of
+  the same name, waited for up to 20 minutes; on a pull request, the sibling's branch of the same
+  name as the pull request's, or else its default branch; on a push to the default branch, its
+  default branch. The job read the head of each sibling's default branch on every run before.
+  `tests/test_release_workflow.py` runs the step that names the commits and the step that
+  checks them.
 
 ### Security
 - `SECURITY.md` and `threat-model.md` §15 of the protocol: the private key of the demo
