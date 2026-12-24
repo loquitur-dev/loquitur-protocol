@@ -221,6 +221,11 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   and address, is not held to a sign-off that matches its author, as `CONTRIBUTING.md` says of
   Dependabot's commits; every other commit still is. `tests/test_release_workflow.py` runs the
   step over commits it makes.
+- `tools/release_files.py`: `check --tag` refuses a `CHANGELOG.md` heading without a date, or
+  with a date that names no day of the calendar, and a `CITATION.cff` whose `version` and
+  `date-released` are not the release's version and that date, as the release steps of
+  `docs/maintainers/releasing.md` already required; without `--tag` the undated heading the
+  default branch carries before a release still passes. The tag rule of the same page says so.
 
 ### Security
 - `SECURITY.md` and `threat-model.md` §15 of the protocol: the private key of the demo

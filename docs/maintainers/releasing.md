@@ -24,8 +24,11 @@ which carries the SBOM.
 ## Tag rules
 
 - A release tag is `vX.Y.Z`, the version `PROTOCOL_RELEASE.json` gives in `protocol_release_id`,
-  and `CHANGELOG.md` has a section headed exactly `## [X.Y.Z]` or `## [X.Y.Z] - YYYY-MM-DD`, with
-  text in it. No other tag starts the release workflow.
+  and `CHANGELOG.md` has a section headed exactly `## [X.Y.Z] - YYYY-MM-DD`, with a day of the
+  calendar and text in it, and `CITATION.cff` gives the same version and date as `version` and
+  `date-released`. The default branch carries the undated heading `## [X.Y.Z]` until the last
+  commit before the tag; `python tools/release_files.py check` accepts it without `--tag` and
+  refuses it with one. No other tag starts the release workflow.
 - A release tag is annotated and signed with the maintainer's key: `git tag -s`. The workflow
   refuses a lightweight tag, and a tag whose signature GitHub does not report as verified.
 - A release tag names a commit on the default branch; the workflow refuses any other.
@@ -43,7 +46,8 @@ pin is moved deliberately, with a run on the new image.
 1. `verify` refuses a manual run started on a tag. It asks GitHub whether the tag is annotated,
    names the commit the run builds, and carries a signature GitHub reports as verified, and checks
    that the commit is on the default branch; then `python tools/release_files.py check --tag vX.Y.Z`
-   checks the tag against the version, that the changelog section has text in it,
+   checks the tag against the version, that the changelog section has text in it under a dated
+   heading, that `CITATION.cff` gives the same version and date,
    `CONFORMANCE_LOCK.json` as `tools/check_protocol_release.py` reads it, the archive it pins
    against the size, the sha256 and the corpus id it records, and the comparison script against
    section 7 of `conformance-testing.md`. Last, `python tools/release_files.py names` lists the files a release

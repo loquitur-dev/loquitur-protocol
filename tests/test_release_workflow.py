@@ -466,13 +466,23 @@ def test_a_dry_run_that_attests_nothing_says_so_in_its_last_step() -> None:
 def test_the_tree_passes_the_release_check_under_its_own_tag() -> None:
     current = TOOL.version()
     assert re.fullmatch(r"\d+\.\d+\.\d+", current)
-    assert TOOL.problems(ROOT, f"v{current}") == []
+    assert TOOL.problems(ROOT) == []
+    # The heading is dated in the last commit before the tag, so until then the tree is refused
+    # under its own tag for that reason alone.
+    if TOOL.changelog_date((ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), current) is None:
+        assert TOOL.problems(ROOT, f"v{current}") == [
+            f"CHANGELOG.md heading ## [{current}] carries no date; a release tag needs ## [{current}] - YYYY-MM-DD"
+        ]
+    else:
+        assert TOOL.problems(ROOT, f"v{current}") == []
 
 
-def _scratch(root: Path) -> Path:
+def _scratch(root: Path, date: str | None = None) -> Path:
+    """A copy of what the check reads; with ``date``, the release heading and CITATION.cff dated."""
     for name in (
         "PROTOCOL_RELEASE.json",
         "CHANGELOG.md",
+        "CITATION.cff",
         "CONFORMANCE_LOCK.json",
         "tools/compare_verify_vectors.py",
         "docs/specification/conformance-testing.md",
@@ -480,11 +490,68 @@ def _scratch(root: Path) -> Path:
     ):
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, root / name)
+    if date is not None:
+        _date(root, date, date)
     return root
 
 
+def _date(root: Path, heading: str | None, released: str | None) -> None:
+    """Give the release heading the date ``heading`` and CITATION.cff the date ``released``."""
+    current = TOOL.version(root)
+    changelog = root / "CHANGELOG.md"
+    text = re.sub(
+        rf"^## \[{re.escape(current)}\](?: - \S+)?$",
+        f"## [{current}]" + ("" if heading is None else f" - {heading}"),
+        changelog.read_text(encoding="utf-8"),
+        count=1,
+        flags=re.M,
+    )
+    changelog.write_text(text, encoding="utf-8")
+    citation = root / "CITATION.cff"
+    lines = [line for line in citation.read_text(encoding="utf-8").splitlines() if not line.startswith("date-released:")]
+    if released is not None:
+        lines.insert(next(i for i, line in enumerate(lines) if line.startswith("version:")) + 1, f"date-released: {released}")
+    citation.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def test_a_tag_needs_the_dated_heading_and_the_same_date_in_the_citation(tmp_path: Path) -> None:
+    root = _scratch(tmp_path, "2026-12-31")
+    current = TOOL.version(root)
+    tag = f"v{current}"
+    assert TOOL.problems(root, tag) == []
+    _date(root, None, None)
+    assert TOOL.problems(root) == []
+    assert TOOL.problems(root, tag) == [
+        f"CHANGELOG.md heading ## [{current}] carries no date; a release tag needs ## [{current}] - YYYY-MM-DD"
+    ]
+    _date(root, "2026-02-30", "2026-02-30")
+    assert TOOL.problems(root, tag) == [f"CHANGELOG.md heading ## [{current}] - 2026-02-30 names no calendar day"]
+    _date(root, "2026-12-31", None)
+    assert TOOL.problems(root, tag) == ["CITATION.cff date-released is None, not the CHANGELOG.md date 2026-12-31"]
+    _date(root, "2026-12-31", "2026-12-30")
+    assert TOOL.problems(root, tag) == ["CITATION.cff date-released is '2026-12-30', not the CHANGELOG.md date 2026-12-31"]
+    _date(root, "2026-12-31", '"2026-12-31"')
+    assert TOOL.problems(root, tag) == []
+
+
+@pytest.mark.parametrize(
+    ("line", "found"),
+    [
+        ("version: 1.2.3", "1.2.3"),
+        ('version: "1.2.3"', "1.2.3"),
+        ("version: '1.2.3'  # a comment", "1.2.3"),
+        ("version: 1.2.30", "1.2.30"),
+        ("  version: 1.2.3", None),
+    ],
+)
+def test_the_citation_version_is_read_from_its_own_line(line: str, found: str | None) -> None:
+    citation = f"cff-version: 1.2.0\n{line}\ndate-released: 2026-12-31\n"
+    problems = TOOL.citation_problems(citation, "1.2.3", "2026-12-31")
+    assert (problems == []) is (found == "1.2.3"), problems
+
+
 def test_the_check_refuses_any_other_tag(tmp_path: Path) -> None:
-    root = _scratch(tmp_path)
+    root = _scratch(tmp_path, "2026-12-31")
     current = TOOL.version(root)
     major, minor, patch = current.split(".")
     other = f"v{major}.{minor}.{int(patch) + 1}"
@@ -703,7 +770,7 @@ def test_the_specification_tarball_holds_the_specification_and_its_licenses(buil
 
 
 def test_the_tool_reports_a_failed_check_by_its_exit_status(tmp_path: Path) -> None:
-    root = _scratch(tmp_path)
+    root = _scratch(tmp_path, "2026-12-31")
 
     def run(*args: str) -> subprocess.CompletedProcess[str]:
         argv = [sys.executable, str(ROOT / "tools/release_files.py"), "--root", str(root), *args]
