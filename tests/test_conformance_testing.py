@@ -862,6 +862,28 @@ def test_json_that_is_not_a_report_object_is_counted_as_no_report(tmp_path: Path
     assert result.stdout.endswith("2 runs, 2 disagreements on the reason surface\n"), result.stdout
 
 
+def test_an_absent_trust_registry_is_not_the_declared_null(tmp_path: Path) -> None:
+    """section 6 item 1: a declared null is reproduced only by a report whose trust_registry is null."""
+    command = tmp_path / "report.py"
+    report = {"status": "OFFLINE_PASS", "verdict": "PASS", "exit_code": 0, "errors": []}
+    statuses = {"authorization_status": "AUTHORIZED_ACTIVE_KEY", "signature_status": "VALID_SIGNATURE"}
+    cases = {
+        "null_null": (None, {"trust_registry": None}, True),
+        "null_absent": (None, {}, False),
+        "null_object": (None, {"trust_registry": statuses}, False),
+        "object_absent": (statuses, {}, False),
+        "object_null": (statuses, {"trust_registry": None}, False),
+        "object_object": (statuses, {"trust_registry": statuses}, True),
+        "null_text": (None, {"trust_registry": "absent"}, False),
+    }
+    for name, (declared, member, agrees) in cases.items():
+        command.write_text(f"print({json.dumps({**report, **member})!r})\n", encoding="utf-8")
+        run = {"bundle": "b", "intake": "any", "expected": {"status": "OFFLINE_PASS", "trust_registry": declared}}
+        result = _run_script(tmp_path, _synthetic_corpus(tmp_path / name, {"r": run}), command)
+        assert result.returncode == (0 if agrees else 1), (name, result.stdout, result.stderr)
+        assert ("r: trust_registry is" in result.stdout) != agrees, (name, result.stdout)
+
+
 def test_summary_runs_are_compared_only_under_summaries(tmp_path: Path) -> None:
     """section 4.1 and 7: a summary run hands the command --summary and compares violated_rules."""
     command = tmp_path / "summary_checker.py"

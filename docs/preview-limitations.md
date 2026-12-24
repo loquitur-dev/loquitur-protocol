@@ -74,8 +74,10 @@ Each of these is stated where its rule is, with what an operator can do about it
 The specification sets no wall-clock or memory ceiling on a verification beyond its input bounds
 ([`threat-model.md`](specification/threat-model.md) section 4 and
 [`bundle-objects.md`](specification/bundle-objects.md) section 5). Within those bounds, the two
-reference verifiers of release 0.1 have these known costs. None of them gives a `PASS`: a run that
-completes ends in `OFFLINE_FAIL`. The figures are measurements made on one machine before release
+reference verifiers of release 0.1 have these known costs. None of the hostile manifests
+measured gives a `PASS`: a run that completes ends in `OFFLINE_FAIL`. The size of a registry entry
+or a trust registry decides no verdict: a valid document made large with whitespace is judged as the
+same document without it. The figures are measurements made on one machine before release
 0.1.1, given for scale.
 
 - **A hostile manifest costs much memory and time.** A `manifest.json` within the 20 MiB member
