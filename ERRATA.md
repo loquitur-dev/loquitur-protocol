@@ -65,7 +65,7 @@ These correct the text of release 0.1.0.
   trust-registry schema still lists it as `active`, as release 0.1.0 published it, since a
   documentation release changes no schema; release 0.2 is planned to list it as `revoked`.
 - `reason-codes.md`, `threat-model.md` and `verdict-grounds.md`: their code citations resolve in
-  release `0.1.1` of `loquitur-verify-py` and `loquitur-schemas`, whose code is that of 0.1.0.
+  release `0.1.1` of `loquitur-verify-py` and `loquitur-schemas`.
 - `anchor-commitment.md` §2: in Certificate Transparency a log signs the SCT over a
   precertificate that does not contain it (RFC 6962 sections 3.1 and 3.2), and RFC 6962 is
   added to the informative references of `introduction.md` §10.2. The earlier sentence said
