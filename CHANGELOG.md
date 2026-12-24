@@ -59,7 +59,7 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   errata are listed, and that a correction which changes what a normative sentence requires is
   a change and not an erratum. The rule was applied before; it was not written down here.
 - `reason-codes.md`, `threat-model.md` and `verdict-grounds.md`: their code citations resolve in
-  release `0.1.1` of `loquitur-verify-py` and `loquitur-schemas`, whose code is that of 0.1.0.
+  release `0.1.1` of `loquitur-verify-py` and `loquitur-schemas`.
 - `anchor-commitment.md` §2: in Certificate Transparency a log signs the SCT over a
   precertificate that does not contain it (RFC 6962 sections 3.1 and 3.2), and RFC 6962 is
   added to the informative references of `introduction.md` §10.2. The earlier sentence said
@@ -233,6 +233,15 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   as compromised, is retired and must never be trusted for anything. The example of the
   trust-registry schema still lists it as `active`, as release 0.1.0 published it, since a
   documentation release changes no schema; release 0.2 is planned to list it as `revoked`.
+
+### Notes
+- Release 0.1.1 of `loquitur-verify-py` and of `loquitur-verify-ts` corrects a deviation of both
+  reference verifiers from this specification, which is unchanged: a manifest, P1 or envelope
+  member that the host fails to read made them report `HOST_FAILURE` with exit `5`, where
+  `bundle-objects.md` §6, "A member the host fails to read", and `report-contract.md` §3.1 give
+  the refused layer `OFFLINE_FAIL` with exit `1`. The corpus cannot stage a member the host fails
+  to read (`conformance-testing.md` §6, "What the run format cannot express"), so no vector caught
+  the deviation; each verifier holds the case in its own tests, and its changelog lists the fix.
 
 ## [0.1.0] - 2026-10-20
 
