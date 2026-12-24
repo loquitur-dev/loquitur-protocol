@@ -7,7 +7,10 @@ command does in the release. Four commands:
   `CHANGELOG.md`; `CONFORMANCE_LOCK.json` reads as `tools/check_protocol_release.py` reads it, and
   the archive it pins is a regular file with the size, the sha256 and the corpus id the lock
   records; and `tools/compare_verify_vectors.py` is the script of `conformance-testing.md`
-  section 7 byte for byte. With ``--tag``, the tag is ``v`` followed by that version. Whether the
+  section 7 byte for byte. With ``--tag``, the tag is ``v`` followed by that version, the heading
+  of the section carries the date of the release, ``## [X.Y.Z] - YYYY-MM-DD``, a day of the
+  calendar, and `CITATION.cff` gives that version and that date as ``version`` and
+  ``date-released``, as the release steps of `docs/maintainers/releasing.md` require. Whether the
   tag is annotated and signed is asked of git or GitHub, not of this tool, and the rest of what
   the release gate checks of the archive is asked of `tools/check_protocol_release.py`.
 * ``build OUT``: writes the release files into the empty or absent directory ``OUT``: the pinned
@@ -35,6 +38,7 @@ Exit codes: 0 done, 1 a check or a step failed, 2 usage error.
 from __future__ import annotations
 
 import argparse
+import datetime
 import gzip
 import hashlib
 import io
@@ -115,6 +119,32 @@ def has_changelog_section(changelog: str, current: str) -> bool:
     return bool(body.strip())
 
 
+def changelog_date(changelog: str, current: str) -> str | None:
+    """The date in the heading of the release section of ``current``, or None when it has none."""
+    heading = re.search(rf"^## \[{re.escape(current)}\](?: - (\d{{4}}-\d{{2}}-\d{{2}}))?$", changelog, re.M | re.ASCII)
+    return None if heading is None else heading[1]
+
+
+def citation_problems(citation: str, current: str, date: str) -> list[str]:
+    """What keeps `CITATION.cff`, given as text, from naming release ``current`` of ``date``.
+
+    The file is read line by line rather than as YAML, so that the check needs only the standard
+    library: its top-level ``version`` and ``date-released`` keys are each one line, with the value
+    bare or in quotes.
+    """
+
+    def value(key: str) -> str | None:
+        found = re.search(rf"^{re.escape(key)}:[ \t]*(?P<q>[\"']?)(?P<v>[^\"'\s#]*)(?P=q)[ \t]*(?:#.*)?$", citation, re.M)
+        return None if found is None else found["v"]
+
+    found: list[str] = []
+    if value("version") != current:
+        found.append(f"CITATION.cff version is {value('version')!r}, not the release version {current}")
+    if value("date-released") != date:
+        found.append(f"CITATION.cff date-released is {value('date-released')!r}, not the CHANGELOG.md date {date}")
+    return found
+
+
 def section(text: str, number: str) -> str:
     """Section ``number`` of a document, such as ``7`` or ``4.1``: from its heading to the next one.
 
@@ -151,8 +181,22 @@ def _check(root: Path, tag: str | None = None) -> tuple[str | None, dict | None,
     # also holds the tag to the form vX.Y.Z.
     if tag is not None and tag != f"v{current}":
         found.append(f"tag {tag} does not name the version PROTOCOL_RELEASE.json gives, {current}")
-    if not has_changelog_section((root / "CHANGELOG.md").read_text(encoding="utf-8"), current):
+    changelog = (root / "CHANGELOG.md").read_text(encoding="utf-8")
+    if not has_changelog_section(changelog, current):
         found.append(f"CHANGELOG.md has no section ## [{current}] with text in it")
+    elif tag is not None:
+        # The release steps date the heading, and CITATION.cff, in the last commit before the
+        # tag, and a tag is never moved: a tag on an undated heading is refused here.
+        date = changelog_date(changelog, current)
+        if date is None:
+            found.append(f"CHANGELOG.md heading ## [{current}] carries no date; a release tag needs ## [{current}] - YYYY-MM-DD")
+        elif not _is_calendar_date(date):
+            found.append(f"CHANGELOG.md heading ## [{current}] - {date} names no calendar day")
+        else:
+            try:
+                found.extend(citation_problems((root / "CITATION.cff").read_text(encoding="utf-8"), current, date))
+            except (OSError, UnicodeDecodeError) as exc:
+                found.append(f"CITATION.cff cannot be read: {exc}")
     lock, errors = read_lock(root)
     found.extend(errors)
     if lock is not None:
@@ -163,6 +207,14 @@ def _check(root: Path, tag: str | None = None) -> tuple[str | None, dict | None,
     except (OSError, ValueError) as exc:
         found.append(str(exc))
     return current, lock, found
+
+
+def _is_calendar_date(text: str) -> bool:
+    try:
+        datetime.date.fromisoformat(text)
+    except ValueError:
+        return False
+    return True
 
 
 def problems(root: Path = ROOT, tag: str | None = None) -> list[str]:
