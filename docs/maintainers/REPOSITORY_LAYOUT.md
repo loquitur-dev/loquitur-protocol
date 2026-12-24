@@ -41,11 +41,11 @@ loquitur-protocol/
 ├─ vocabularies/                           # the registered vocabularies: asset types, workflows, anchoring methods
 ├─ tests/
 ├─ tools/
-│  ├─ check_commit_messages.py             # commit messages against the style rules, in the dco job
+│  ├─ check_commit_messages.py             # commit messages against the style rules and the boundary shapes, in the dco job
 │  ├─ check_corpus_stranger_run.py         # runs conformance-testing.md sections 1 and 2 in an empty directory
 │  ├─ check_normative_mirrors.py           # NORMATIVE_ARTIFACTS.json and the copies it declares
 │  ├─ check_protocol_release.py            # the release artifacts and the archive they pin
-│  ├─ check_public_spec_boundary.py        # no disclosure and no private-perimeter routes or hosts in the tree
+│  ├─ check_public_spec_boundary.py        # no disclosure, private-perimeter route or host, personal data or token in the tree
 │  ├─ public_boundary.json                 # what check_public_spec_boundary.py refuses
 │  ├─ corpus_archive.py                    # the canonical archive build, used by the tools above
 │  ├─ crafted_members.py                   # the archive members that are not text, built from text
