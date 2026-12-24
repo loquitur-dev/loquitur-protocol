@@ -161,6 +161,8 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   earlier sentence said that a link that could not be evaluated is `REVIEW`. The review reasons
   §2 names are among the fourteen of `report-contract.md` §3.3; the earlier sentence introduced
   them as the whole list.
+- `bundle-objects.md` §2: the rule on an empty `files` map speaks of a bundle that carries only
+  the five structural names §1 lists. The earlier sentence said six.
 
 ### Added
 - `README.md`: a section "How this project is built", the same in the four repositories.
