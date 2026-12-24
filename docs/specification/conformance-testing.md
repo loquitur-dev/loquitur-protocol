@@ -364,8 +364,10 @@ binding declaration below.
    under `public_key_hex`; and it does not verify for `tampered_entry`. For
    `vectors/signature_payload_version.json`, the entry stripped of its payload metadata breaks the
    entry's contract, the entry naming a well-formed later payload is an unsupported version, and
-   nothing falls back to another payload. The corpus declares no outcome for a legacy opt-in: the
-   protocol defines no earlier signing payload, and no verifier offers such an opt-in
+   nothing falls back to another payload. For `vectors/anchor-methods.json`, the signing message
+   of every case has the declared digest `signing_payload_sha256` and its signature verifies under
+   `public_key_hex`, whatever its anchor (§4). The corpus declares no outcome for a legacy opt-in:
+   the protocol defines no earlier signing payload, and no verifier offers such an opt-in
    ([`signing-envelope-v2.md`](signing-envelope-v2.md), "Legacy migration policy").
 
 These files are not binding in this corpus:
