@@ -19,9 +19,11 @@ pytest>=8,<10
 jsonschema>=4.21,<5
 
 # Required by tools/validate_corpus.py to verify the corpus's signature vectors. The floor matches
-# loquitur-schemas: wheels before 48.0.1 statically link an OpenSSL affected by
-# GHSA-537c-gmf6-5ccf.
-cryptography>=48.0.1,<51
+# loquitur-schemas, the first release with no known advisory: wheels before 48.0.1 statically link
+# an OpenSSL affected by GHSA-537c-gmf6-5ccf, and releases before 50.0.0 are affected by
+# GHSA-m2h6-j472-rp4c and GHSA-jwv3-5hgf-82ww (X.509 verification, fixed in 49.0.0) and
+# GHSA-g6cj-pr64-35w5 (PKCS#7 decryption, fixed in 50.0.0), which the tools do not call.
+cryptography>=50.0.0,<51
 
 # Required by tests/test_release_workflow.py to read .github/workflows/release.yml as the runner
 # reads it, rather than by pattern.

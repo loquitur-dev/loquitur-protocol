@@ -233,6 +233,11 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   as compromised, is retired and must never be trusted for anything. The example of the
   trust-registry schema still lists it as `active`, as release 0.1.0 published it, since a
   documentation release changes no schema; release 0.2 is planned to list it as `revoked`.
+- `requirements-dev.txt`: the `cryptography` floor is 50.0.0, the first release with no known advisory. The
+  earlier floor, 48.0.1, admits releases affected by GHSA-m2h6-j472-rp4c and GHSA-jwv3-5hgf-82ww
+  (X.509 verification, fixed in 49.0.0) and GHSA-g6cj-pr64-35w5 (PKCS#7 decryption, fixed in
+  50.0.0); the tools call none of those functions. The `dependency-audit` job of `ci.yml` runs
+  `pip-audit` over the dependencies and fails on a known advisory.
 
 ### Notes
 - Release 0.1.1 of `loquitur-verify-py` and of `loquitur-verify-ts` corrects a deviation of both
