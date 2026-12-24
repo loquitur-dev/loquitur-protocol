@@ -102,8 +102,9 @@ sibling repository has its own `SECURITY.md` for its code; a flaw in the specifi
 an implementation follows is reported here, and a flaw in one implementation is reported on
 its repository. If you are not sure which repository a report belongs to, report it here.
 Reports about the websites loquitur.dev and docs.loquitur.dev are made here too, by the same
-channels, and follow the same process and response times; their `security.txt` points to this
-policy.
+channels, and follow the same process and response times. The `security.txt` of loquitur.dev,
+at `https://loquitur.dev/.well-known/security.txt`, points to this policy and names both sites;
+docs.loquitur.dev serves no `security.txt` of its own.
 
 In scope: the verification, canonicalization, signing and trust-evaluation rules the
 specification states, and any case where a document claims a guarantee the protocol or its

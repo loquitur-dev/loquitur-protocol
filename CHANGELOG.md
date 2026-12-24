@@ -198,7 +198,9 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   Google Project Zero's disclosure deadline, whose policy page is linked with the date it was
   read, and the process is based on ISO/IEC 29147 and ISO/IEC 30111.
 - `SECURITY.md`: reports about the websites loquitur.dev and docs.loquitur.dev are made to this
-  repository by the same channels, and follow the same process and response times.
+  repository by the same channels, and follow the same process and response times. The
+  `security.txt` of loquitur.dev points to this policy and names both sites; docs.loquitur.dev
+  serves none.
 - `tests/test_introduction_claims.py`: the names of unpublished work that the test refuses are
   held as SHA-256 digests rather than spelled out; the check is unchanged. The test
   of the published `IMPLEMENTATIONS.md` is named for what it checks.
