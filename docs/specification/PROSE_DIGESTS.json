@@ -26,9 +26,9 @@
       "sha256": "cc2cd533726bab3b7299d3fa76886732d27a851a42c6d65d45c53802fd706557"
     },
     {
-      "bytes": 47981,
+      "bytes": 48239,
       "path": "docs/specification/bundle-objects.md",
-      "sha256": "3033d73966251361f189dda192d0dba2706c1f166ef775bf32592a48347a044f"
+      "sha256": "385828fa700c3806eea78cfc2a8f0c95ad7e1cadde236cc47badd8ddc5f9ea9e"
     },
     {
       "bytes": 20530,
@@ -56,9 +56,9 @@
       "sha256": "f52772d7fd0cbb0bf1abe837b0ecf1eac672f404794b9d00284e5c59b9019368"
     },
     {
-      "bytes": 8357,
+      "bytes": 9776,
       "path": "docs/specification/public-private-boundary.md",
-      "sha256": "40b55dbfae8279ccdb88d6b6e703f18af174da4772aa76251e4abd4dbc7201b1"
+      "sha256": "cdba56410e34b63acd7cbfe87368b60b6c458e58a5dc84695f8993464d3de797"
     },
     {
       "bytes": 24298,
@@ -86,9 +86,9 @@
       "sha256": "e6151242201d8368a26b3c8fe11bfa00b3e4f41d3e9554b51f65b34b68273258"
     },
     {
-      "bytes": 76670,
+      "bytes": 77334,
       "path": "docs/specification/threat-model.md",
-      "sha256": "8866bfa88f56aa705e6fe4b1020225554579a5ab955cabc04a372f1f0a48288f"
+      "sha256": "e4d7ef27a3377af73c18b51d7acd200cd4faa59f9dcf40d4c1ad13e6761b3977"
     },
     {
       "bytes": 29037,

@@ -144,6 +144,14 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   whose bytes begin with `LOQUITUR`, the domain-separation strings and the schema `$id` values
   are fixed technical constants that identify formats; they are not a trademark claim and do
   not change if the project's name changes.
+- `public-private-boundary.md` §3 and §6.4, `bundle-objects.md` §2: the manifest's `nonce` hides
+  the manifest digest, and not what the receipt digest commits to. A party that knows or can
+  guess `bundle_id`, `verified_at` and the receipt's other members can test guesses against
+  `receipt_hash`, and, when the receipt carries the optional `p1_sha256`, guesses of the
+  projection of the canonical input that P1 commits to. A producer for which such guesses matter
+  should give the bundle a random `bundle_id` it does not disclose, and may leave `p1_sha256` out
+  of the receipt. The earlier text said the nonce makes the digests reveal nothing about the
+  bundle. `threat-model.md` §9 and `docs/preview-limitations.md` list the limit; no rule changes.
 
 ### Added
 - `README.md`: a section "How this project is built", the same in the four repositories.
