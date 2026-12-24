@@ -654,6 +654,14 @@ Additional residual risks not on that list:
 
 - **The `link` check without the `authorization` check does not authenticate the entry.** An
   interceptor who rewrites bundle and entry consistently passes the `link` check.
+- **The receipt digest can confirm guesses about a bundle.** The manifest's `nonce` hides the
+  manifest digest and not the receipt digest: a party that knows or can guess `bundle_id`,
+  `verified_at` and the receipt's other members can test guesses against the entry's
+  `receipt_hash`, and, when the receipt carries the optional `p1_sha256`, guesses of the
+  projection of the canonical input that P1 commits to, a valuation or NAV figure among them. A
+  producer for which this matters gives the bundle a random `bundle_id` it does not disclose, and
+  may leave `p1_sha256` out of the receipt
+  ([`public-private-boundary.md`](public-private-boundary.md) §3).
 - **Transport, storage and disclosure are unaddressed.** No confidentiality, no channel
   binding, no expiry on a disclosed bundle.
 - **The archive limits are fixed constants**, neither raisable nor lowerable.

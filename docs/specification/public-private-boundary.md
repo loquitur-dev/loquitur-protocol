@@ -45,13 +45,25 @@ The public repository and public registry commitment MUST NOT disclose:
 
 The manifest digest is public through the registry entry's `manifest_hash`, and the receipt
 digest through `receipt_hash`, and the receipt carries the manifest digest. A bundle of low
-entropy, such as a NAV update with no documents, would otherwise be found from those digests by
-anyone who knows its `bundle_id` and tries its few possible contents. The manifest's `nonce`
+entropy, such as a NAV update with no documents, would otherwise be found from the manifest digest
+by anyone who knows its `bundle_id` and tries its few possible contents. The manifest's `nonce`
 ([`bundle-objects.md`](bundle-objects.md) §2) closes that: 32 random bytes inside the manifest make
-the digests reveal nothing about the bundle to a party without it. The property holds only under its
-assumption, which a verifier cannot check: the producer fills the nonce from a cryptographically
-secure random generator, fresh for every bundle, and never reuses, publishes or derives it. A
-verifier checks the nonce's form, not its randomness.
+the manifest digest reveal nothing about the bundle to a party without it. The property holds only
+under its assumption, which a verifier cannot check: the producer fills the nonce from a
+cryptographically secure random generator, fresh for every bundle, and never reuses, publishes or
+derives it. A verifier checks the nonce's form, not its randomness.
+
+The nonce does not hide what the receipt digest commits to. The receipt depends on the nonce only
+through `manifest_sha256`, which the registry entry publishes as `manifest_hash`, so a party that
+knows or can guess the receipt's other members, `bundle_id` and `verified_at` among them, can
+rebuild the receipt and test each guess against `receipt_hash`. A receipt without `p1_sha256` lets
+that party confirm only the members it guessed. A receipt that carries the optional `p1_sha256`
+also lets it confirm a guess of the projection of the canonical input that P1 commits to
+([`bundle-objects.md`](bundle-objects.md) §3), and so of a valuation or NAV figure the projection
+holds, when the rest of the projection is known or can be guessed. This release states no rule
+against it. A producer for which such guesses matter should give the bundle a random `bundle_id`
+that it does not disclose beyond the parties to the bundle, and may leave `p1_sha256` out of the
+receipt.
 
 For the same reason `receipt_id` and `registry_entry_id` are random or opaque and are never
 derived from `bundle_id` ([`registry-entry.md`](registry-entry.md)), and `subject_ref_hash` is built
@@ -102,10 +114,16 @@ uses a different salt for each series ([`registry-entry.md`](registry-entry.md) 
 ### 6.4 Inference from public digests
 
 The manifest and receipt digests are public. A bundle of low entropy could otherwise be found from
-them by anyone who knows its `bundle_id` and tries its few possible contents. The manifest's
-`nonce` closes that, under an assumption a verifier cannot check: the producer fills it from a
-cryptographically secure random generator, fresh for every bundle, and never reuses, publishes or
-derives it. A verifier checks the nonce's form, not its randomness (section 3).
+the manifest digest by anyone who knows its `bundle_id` and tries its few possible contents. The
+manifest's `nonce` closes that, under an assumption a verifier cannot check: the producer fills it
+from a cryptographically secure random generator, fresh for every bundle, and never reuses,
+publishes or derives it. A verifier checks the nonce's form, not its randomness (section 3).
+
+The nonce does not hide the receipt digest. A party that knows or can guess `bundle_id`,
+`verified_at` and the receipt's other members can test guesses against `receipt_hash`, and, when
+the receipt carries `p1_sha256`, guesses of the projection of the canonical input that P1 commits
+to. A random `bundle_id` that is not disclosed, and a receipt without `p1_sha256`, narrow what such
+a party can confirm (section 3).
 
 ### 6.5 Personal data, retention and withdrawal
 

@@ -55,6 +55,16 @@ Each of these is stated where its rule is, with what an operator can do about it
   but no check recomputes `subject_ref_hash` from it, so a run passes whether or not it opens the
   entry's commitment. A relying party that relies on the subject it names should recompute the
   value itself. See [`registry-entry.md`](specification/registry-entry.md) section 4.
+- **The nonce does not hide the receipt digest.** The manifest's `nonce` makes the public
+  `manifest_hash` reveal nothing about the bundle, under the assumption the cited section states,
+  but `receipt_hash` depends on it only through
+  the manifest digest, which is public. A party that knows or can guess `bundle_id`, `verified_at`
+  and the receipt's other members can test guesses against `receipt_hash`, and, when the receipt
+  carries the optional `p1_sha256`, guesses of the projection of the canonical input, such as a
+  valuation or NAV figure, when the rest of it is known or can be guessed. Producers should give a
+  bundle a random `bundle_id` that is not disclosed beyond the parties to the bundle, and may leave
+  `p1_sha256` out of the receipt where such guesses matter. See
+  [`public-private-boundary.md`](specification/public-private-boundary.md) section 3.
 - **A report does not name its trust material.** No normative report member identifies the trust
   registry, the root that authenticated it or the trust-root document a run used. Operators should
   keep a record of that material with each report. See [`report-contract.md`](specification/report-contract.md) section 2.
