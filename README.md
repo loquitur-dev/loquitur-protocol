@@ -21,9 +21,37 @@ Specification preview (Alpha), protocol release 0.1. The specification may still
 1.0.0; how a change is classified and made is in [`GOVERNANCE.md`](GOVERNANCE.md).
 
 No independent cryptographic review of this protocol or its reference verifiers has been done yet.
-The project is maintained by one person. What this preview does not provide is listed in
+The project is maintained by one person. The specification, the schemas package, both reference
+verifiers, their tools and their tests were written by the maintainer with the help of AI tools;
+the maintainer's own testing, the conformance corpus included, is internal verification, not an
+audit. What this preview does not provide is listed in
 [`docs/preview-limitations.md`](docs/preview-limitations.md), and what release 0.1 does not claim
-in section 12 of [`introduction.md`](docs/specification/introduction.md).
+in section 12 of [`introduction.md`](docs/specification/introduction.md). What may change before
+1.0.0, and how a change is announced, is in [`STABILITY.md`](STABILITY.md).
+
+## How this project is built
+
+- One person, the maintainer, maintains the protocol specification, the schemas package and the
+  two reference verifiers.
+- The specification, the schemas package, both reference verifiers, their tools and their tests
+  were written by the maintainer with the help of AI tools; the maintainer's own testing, the
+  conformance corpus included, is internal verification, not an audit.
+- The maintainer reads every change before it is merged and is responsible for it. Each commit
+  the maintainer makes carries the maintainer's Developer Certificate of Origin sign-off, which
+  records that responsibility, and uses the no-reply address GitHub gives the maintainer's
+  account, so that no personal address is published. A commit made by Dependabot, which proposes
+  updates of pinned dependencies, carries Dependabot's own sign-off instead, and is merged only
+  after the maintainer has read it.
+- Continuous integration runs the tests and checks of each repository on every pull request and on
+  every push to the default branch.
+- Canonical JSON is produced by third-party implementations of RFC 8785: the `rfc8785` package in
+  Python and the `canonicalize` package in TypeScript. Signature verification is compared with the
+  Wycheproof secp256k1 test vectors, and the Python verifier with secp256k1 cross vectors whose
+  verdicts were produced with `@noble/curves`.
+- The two reference verifiers are compared with each other and with the conformance corpus. The
+  maintainer wrote both of them and the corpus, so their agreement is not independent evidence.
+- No independent security or cryptographic review of the specification, the schemas package or
+  either verifier has been done.
 
 ## Start here
 
@@ -141,8 +169,13 @@ tools and the tests among them, is licensed under either of
 
 at your option. [`NOTICE`](NOTICE) states which license covers which files.
 
+Patents: the Apache License, Version 2.0 includes a patent license from each contributor (its
+section 3). The MIT license contains no express patent license, so a recipient who chooses MIT
+does not receive that patent license. CC BY 4.0 licenses no patent rights (its section 2(b)(2)).
+The project makes no patent commitment beyond the licenses themselves.
+
 Unless you explicitly state otherwise, any contribution you intentionally submit for inclusion in
 this repository, as defined in the Apache License, Version 2.0, is licensed as the file it changes:
 the specification prose under CC BY 4.0, and everything else dual licensed as above, without any
 additional terms or conditions. Every commit carries the Developer Certificate of Origin sign-off
-that [`CONTRIBUTING.md`](CONTRIBUTING.md) describes.
+that [`CONTRIBUTING.md`](CONTRIBUTING.md) describes, except Dependabot's, as it says.

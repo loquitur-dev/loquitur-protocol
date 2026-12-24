@@ -62,6 +62,17 @@ and agrees a private channel for them. Do not describe a vulnerability in a publ
 - The maintainer aims to publish a fix and an advisory within 90 days of the day the report is
   received, and may agree a different date with you.
 
+These times are set for a project that one person maintains, with no one who stands in for the
+maintainer. A report that arrives while the maintainer is away waits for their return, so its
+acknowledgement and assessment can come later than the times above; the 90 days still count from the
+day the report is received. The 90 days follow the deadline that Google Project Zero's vulnerability
+disclosure policy set when it was read on 20 November 2026
+(<https://projectzero.google/vulnerability-disclosure-policy.html>). That page announces shorter
+deadlines from 2 February 2027, which this policy has not adopted. The steps of receiving,
+assessing, fixing and disclosing a report are based on ISO/IEC 29147 (vulnerability disclosure) and
+ISO/IEC 30111 (vulnerability handling processes); this is not a claim of conformance to either
+standard.
+
 ## Advisories and identifiers
 
 A confirmed vulnerability is published as a GitHub security advisory on the repository it
@@ -90,6 +101,10 @@ the conformance corpus archive this repository pins, and the tools of this repos
 sibling repository has its own `SECURITY.md` for its code; a flaw in the specification that
 an implementation follows is reported here, and a flaw in one implementation is reported on
 its repository. If you are not sure which repository a report belongs to, report it here.
+Reports about the websites loquitur.dev and docs.loquitur.dev are made here too, by the same
+channels, and follow the same process and response times. The `security.txt` of loquitur.dev,
+at `https://loquitur.dev/.well-known/security.txt`, points to this policy and names both sites;
+docs.loquitur.dev serves no `security.txt` of its own.
 
 In scope: the verification, canonicalization, signing and trust-evaluation rules the
 specification states, and any case where a document claims a guarantee the protocol or its
@@ -98,3 +113,21 @@ implementations do not deliver.
 Out of scope: the capabilities a report lists in `not_implemented_capabilities` for that
 run; stating that one of them is absent is a correct reading of the documentation, not a
 finding. Trust-registry root-signature verification is implemented and in scope.
+
+## Retired key: `demo-key-1`
+
+The private key of `demo-key-1`, a demo issuer key of the synthetic examples, is in the public
+history of the `loquitur-schemas` repository. Anyone can sign with it, so a signature made with it
+shows nothing about who made it. The key is treated as compromised and is retired: it must never
+be trusted for anything, and no trust registry or trust-root document that an operator supplies
+should list it as `active`.
+
+The example of the trust-registry schema, `trust_registry.schema.json` in the protocol and in the
+`loquitur-schemas` package, still lists `demo-key-1` with the status `active`, as release 0.1.0
+published it. Its window ends one second before that example registry takes effect, so no
+evaluation time inside the registry's window finds the key in force, but the status is the one
+this section says no registry should give it. A documentation release changes no schema, so the
+example stays so in release 0.1.1; release 0.2 is planned to list the key as `revoked`. Do not copy
+that entry, or the example registry, into a trust registry. Section 15 of the protocol's
+[`threat-model.md`](https://github.com/loquitur-dev/loquitur-protocol/blob/main/docs/specification/threat-model.md)
+says the same.

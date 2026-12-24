@@ -49,8 +49,9 @@ Non-goals unless explicitly scoped:
 - undocumented public contract changes.
 
 Registering a value of a registered vocabulary, such as a new asset type or workflow, is not a
-non-goal: it is welcome through a proposal, under
-[`verification-vocabularies.md`](docs/specification/verification-vocabularies.md) section 9.
+non-goal: it is welcome as a pull request under
+[`verification-vocabularies.md`](docs/specification/verification-vocabularies.md) section 9, and
+needs no change proposal of its own ([`GOVERNANCE.md`](GOVERNANCE.md), "Registering a value").
 
 ## Contributions during the preview
 
@@ -86,8 +87,8 @@ code, or documentation-site, website or user-interface application code to this 
 [`docs/maintainers/`](docs/maintainers/) holds the documents written for the maintainer and for
 contributors rather than for readers of the specification:
 
-- [`testing.md`](docs/maintainers/testing.md): how to run the checks, on Linux, macOS and Windows,
-  and what each covers;
+- [`testing.md`](docs/maintainers/testing.md): how to run the checks on Linux and Windows (macOS
+  is not tested), and what each covers;
 - [`REPOSITORY_LAYOUT.md`](docs/maintainers/REPOSITORY_LAYOUT.md): the map of the tree, file by
   file;
 - [`conformance.md`](docs/maintainers/conformance.md): what the conformance archive is, how to
@@ -109,8 +110,14 @@ a push or pull request for it. `git commit -s` adds the line:
 Signed-off-by: Your Name <your.email@example.com>
 ```
 
-A squash merge made in the GitHub web interface can drop the `Signed-off-by` trailer of the
-commits it combines: whoever merges adds the trailer back to the squashed commit's message.
+Dependabot's commits are the exception: they carry Dependabot's own sign-off line, whose
+address is not that of their author, and the maintainer reads each of them before it is merged.
+
+Pull requests are merged with *Rebase and merge* only; merge commits and squash merges are not used
+in this repository. A merge commit carries no sign-off of its own, and a squash merge can repeat the
+sign-offs of the commits it combines and can add `Co-authored-by` lines, so neither keeps one
+sign-off per commit. A contributor who wants fewer commits combines them before the merge, each with
+a single sign-off.
 
 The sign-off certifies that the contributor wrote the change or otherwise has the right to
 submit it under the licenses the next section names. There is no separate contributor agreement.
@@ -128,5 +135,6 @@ without any additional terms or conditions:
 - any other change is dual licensed under the Apache License, Version 2.0 (`LICENSE-APACHE`) or
   the MIT license (`LICENSE-MIT`), at the recipient's option.
 
-Every commit carries the Developer Certificate of Origin sign-off described above. Copyright and
+Every commit carries the Developer Certificate of Origin sign-off described above, except
+Dependabot's. Copyright and
 licensing are as `NOTICE` states them.

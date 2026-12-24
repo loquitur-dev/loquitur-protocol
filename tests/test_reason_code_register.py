@@ -122,4 +122,4 @@ def test_the_vocabulary_codes_are_in_their_category_and_no_code_is_about_a_chain
     assert "chain" not in categories and "anchoring" not in categories
     assert not [code for code, entry in catalog.items() if "CHAIN" in code or entry["category"] in ("chain", "anchoring")]
     register = (ROOT / INPUTS[-1]).read_text(encoding="utf-8")
-    assert "### 2.8 `anchoring` — reserved" in register and "### 2.12 `vocabulary` — 2 codes" in register
+    assert "### 2.8 `anchoring`: reserved" in register and "### 2.12 `vocabulary`: 2 codes" in register

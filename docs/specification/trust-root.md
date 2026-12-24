@@ -49,8 +49,8 @@ vouches for the registry.
 
 Gating is deliberately scoped to the case where roots were supplied. A caller who supplies
 no roots sees at most `REVIEW`, not a refusal of everything: turning every unpinned exchange into a
-failure would break every existing bilateral arrangement to close a hole those
-callers never opened.
+failure would refuse evidence the verifier found nothing wrong with, to close a hole those callers
+never opened.
 
 ## 3. The trust-root document
 
@@ -403,3 +403,42 @@ for a key's window: no time attested to the registry's signature exists in this 
 Obtaining the root document through a channel the issuer does not control is the
 operator's problem entirely, and no flag makes it. [`threat-model.md`](threat-model.md) §10 states
 the rest.
+
+## 8. Why bare roots
+
+This section is informative.
+
+A root of this version is a bare public key the operator pins, not a certificate, an entry of a
+trusted list or a role of signed update metadata. Each of the designs below does part of the same
+job, and each brings what this version leaves out of a verifier: a network, a further party on
+the path of the verdict, or the building of certificate chains and the parsing of revocation data.
+This version keeps one key type and one closed document format.
+
+- **X.509 certificates.** A chain binds a key to a name through certification authorities and is
+  validated by the procedure of [RFC 5280] section 6; whether a certificate is revoked is read from
+  a CRL or an OCSP response, which a verifier fetches from the network or must be handed with the
+  data. X.509 needs neither the network nor another curve: a certificate can carry a secp256k1
+  key, and a CRL can be supplied as a file. What it needs is chain building and the parsing of
+  revocation data in the verifier, which this version leaves out; X.509 with secp256k1 keys and
+  revocation data supplied as files could be added as a later profile. What a bare root gives up
+  is any binding of the root key to an organization, which §1 leaves to the operator. Separately,
+  the cryptographic suites ETSI publishes for electronic signatures and seals, [ETSI TS 119 312],
+  do not list secp256k1, the one curve this release verifies
+  ([`cryptographic-capabilities.md`](cryptographic-capabilities.md) §5).
+- **The Update Framework.** [TUF] distributes signed metadata from a repository through the roles
+  root, targets, snapshot and timestamp. A client detects a frozen or rolled-back repository
+  because it downloads timestamp metadata that is frequently re-signed, and refuses metadata whose
+  version is lower than the version it already trusts ([TUF] sections 1.5.2, 4.6 and 5). This
+  version reads the trust registry and its root from files the operator supplies, with no
+  repository to download from, and so it also lacks that protection: a verifier cannot tell an
+  older, correctly signed trust registry from the current one, and keeping the newest copy seen is
+  the operator's ([`threat-model.md`](threat-model.md) §16).
+- **Sigstore.** [Sigstore] embeds an OpenID Connect identity in a short-lived certificate and
+  records signatures in an append-only log, with a root of trust built on the principles of TUF.
+  That places an identity provider and a log on the path of a verdict, which this version decides
+  from the files in hand ([`verification-checks.md`](verification-checks.md) §3).
+- **W3C Verifiable Credentials.** A verifiable credential states claims about a subject, and its
+  data model says that verifiability "does not imply the truth of claims" and that the means of
+  validation "are outside the scope" of that specification ([VC Data Model 2.0] sections 1.1
+  and 2). The trust registry and its root are the part a verifier of this protocol needs that the
+  data model leaves out, supplied as files.

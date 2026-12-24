@@ -108,8 +108,9 @@ the evidence; the others are not, and carry no verdict.
 
 No other value is a status, a verdict or a report exit code. `verdict` is `null` exactly when no
 verdict on the evidence was computed, and a consumer **MUST** read only `PASS` as verified.
-`OFFLINE_REVIEW` means *not established*: it is neither a failure nor a pass
-([`threat-model.md`](threat-model.md) §2). The numbering is fixed by the pinned conformance corpus.
+`OFFLINE_REVIEW` means a pass is *not established*: it is neither a failure nor a pass
+([`threat-model.md`](threat-model.md) §2), and it can hold when every requested check was
+established (§3.2). The numbering is fixed by the pinned conformance corpus.
 
 The prefix `OFFLINE_` of the three evidence statuses names the evaluation mode of this version, the
 0.1 mode: the verifier evaluates documents the operator supplied and reads no network. A check that
@@ -231,6 +232,9 @@ operator option:
 | `4` | an unsupported version (§5.5) | yes: `status` `UNSUPPORTED_VERSION`, `verdict` `null`, `exit_code` `4`, and the single error `unsupported_version` |
 | `5` | a host failure (§5.3) | yes: `status` `HOST_FAILURE`, `verdict` `null`, `exit_code` `5` |
 | `64` | usage error: the invocation cannot be honored, and no verdict was computed | none |
+
+Exit `64` is `EX_USAGE` of the BSD `sysexits.h` convention (sysexits(3)), a command-line usage
+error.
 
 **Exit 3 is reserved for the verifier's own faults.** No content of a bundle, a registry entry,
 a trust registry or a trust-root document may produce it: content a verifier cannot read is a

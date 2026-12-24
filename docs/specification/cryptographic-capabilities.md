@@ -52,9 +52,11 @@ they keep.
   likely to be written in, and it is applied exactly once before ECDSA
   ([`canonicalization-and-hashing.md`](canonicalization-and-hashing.md) §4), so that two
   implementations cannot disagree about whether the message or its digest is what is hashed.
-- **secp256k1 ECDSA** is chosen for the keys and libraries that issuers and their tooling already
-  have for it, not for a security margin: its strength is comparable to that of other 256-bit
-  curves.
+- **secp256k1 ECDSA** is chosen for compatibility with existing secp256k1 key tooling, not for a
+  security margin: its strength is comparable to that of other 256-bit curves such as P-256. It is
+  not a curve every standard admits: [NIST SP 800-186] (Appendix H.2) allows it for
+  blockchain-related applications, and the cryptographic suites of [ETSI TS 119 312] (Table 3) do
+  not list it.
 - **IEEE P1363 `r || s` in lowercase hexadecimal** has one length and one spelling. A DER encoding
   admits several byte strings for one signature and needs a parser of its own; a fixed-width form
   admits neither.
@@ -80,3 +82,7 @@ The weaknesses this release keeps:
   ([`threat-model.md`](threat-model.md) §9).
 - The digest `H` an issuer signs and the signing envelope are fixed for this release; a change to
   either needs a new envelope version ([`signing-envelope-v2.md`](signing-envelope-v2.md) §2).
+- No independent security review of this profile, of the signing envelopes or of their
+  implementations has been done ([`introduction.md`](introduction.md) §12);
+  `CRYPTOGRAPHIC_CAPABILITIES.json` records it as the non-claim
+  `not-an-external-cryptographic-audit`.

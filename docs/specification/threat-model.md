@@ -15,7 +15,7 @@ This document serves as the security considerations of the specification
 > **Non-normative note on citations.** A citation of the form `<module>.py::<name>` names a
 > function, class or constant defined in `src/loquitur/verify/<module>.py` of
 > `loquitur-verify-py`, the reference implementation, which is a separate repository and not
-> part of this one. The citations resolve in release `0.1.0` of `loquitur-verify-py`. They name no line, so that they stay true of a later version for as
+> part of this one. The citations resolve in release `0.1.1` of `loquitur-verify-py`. They name no line, so that they stay true of a later version for as
 > long as the named definition does what they cite it for, and this repository's tests check each
 > of them against the source of a `loquitur-verify-py` checkout placed beside it, and that
 > checkout's version against the release named here. The citations are provenance and are not
@@ -57,7 +57,8 @@ holding an authorized key could have produced it. This is protected conditionall
 the subject of section 5, and it is the single most important limit in this document.
 
 **The verifier process itself.** A bundle is attacker-supplied input processed on a
-counterparty's machine. The property under attack is that a verdict is always produced,
+counterparty's machine. The property under attack is that every run ends in a report or a refusal
+of the invocation, never in a crash,
 and that no path derived from attacker-controlled bytes resolves outside the extraction
 directory. (The registry entry, the trust registry and the trust root are paths the *caller* names,
 and are read wherever the caller says; that is the caller's choice, not the bundle's.) This is
@@ -101,13 +102,18 @@ the evidence describes the world correctly, that the entry appears in any regist
 see, that a value is right, or that any party is who it says it is outside the trust material handed
 over.
 
-`REVIEW` means *not established*, not *bad*. It is the verdict for questions the verifier
-could not answer: canonical input absent so the input-hash link cannot be rebuilt
+`REVIEW` means that a pass is *not established*, not *bad*: nothing failed, and at least one
+review reason holds ([`report-contract.md`](report-contract.md) §3.1 and §3.3). It can hold when
+every requested check was established: an entry that commits the verdict `WARN` or `REVIEW` leaves
+the `link` check established and still gives a review reason
+([`report-contract.md`](report-contract.md) §3.2). The review reasons include: canonical input absent
+so the input-hash link cannot be rebuilt
 ([`bundle-objects.md`](bundle-objects.md) §6), bundle members present that the manifest never
 declared ([`bundle-objects.md`](bundle-objects.md) §1), a registry entry whose committed verdict is
 `WARN` or `REVIEW` ([`registry-link.md`](registry-link.md) §6), no evaluation time, or no pinned
-trust root ([`trust-root.md`](trust-root.md) §2). The report lists each such question in
-`review_reasons` ([`report-contract.md`](report-contract.md) §3.3). A consumer that treats `REVIEW`
+trust root ([`trust-root.md`](trust-root.md) §2). The closed list of fourteen is in
+[`report-contract.md`](report-contract.md) §3.3, and the report lists each reason that holds in
+`review_reasons`. A consumer that treats `REVIEW`
 as success has taken on the risk the verifier explicitly refused to absorb. The CLI's
 `--accept-review` option does that for the reasons the operator names, and only for them; section 10
 says what follows from using it.
@@ -150,7 +156,7 @@ computation at all.
 
 Five, named by what they control.
 
-### A1 — An issuer who tampers with evidence after issuance
+### A1. An issuer who tampers with evidence after issuance
 
 **Capability.** Holds the bundle and the entry it already published. Can rewrite any
 bundle file, add or remove files, and recompute every digest inside the bundle, because
@@ -164,8 +170,11 @@ is a failure, not a pass ([`registry-link.md`](registry-link.md) §3 and §5). W
 envelope binds `bundle_id`, `bundle_manifest_sha256` and `p1_sha256`, all three of which are
 required members of a conformant envelope, so an envelope that binds nothing is a shape failure
 rather than a clean report ([`bundle-objects.md`](bundle-objects.md) §4). Each of the three links
-must have been *evaluated and held*; a link that could not be evaluated leaves the envelope
-unverifiable, which is `REVIEW` ([`bundle-objects.md`](bundle-objects.md) §4 and §6). A link claim
+must have been *evaluated and held*. A link to a manifest or P1 that failed is `false`, and an
+envelope present without its sidecar, or a sidecar without its envelope, evaluates no link and
+fails the run, which is `FAIL`; only a bundle that carries neither the envelope nor its sidecar
+leaves the links unevaluated with `REVIEW` (`envelope_not_provided`,
+[`bundle-objects.md`](bundle-objects.md) §4 and §6). A link claim
 that is present but malformed fails the link it claims to make, rather than being skipped
 ([`bundle-objects.md`](bundle-objects.md) §4). The expected `bundle_id` is never derived from the
 filesystem, because for a ZIP the extracted root name is a string the counterparty wrote
@@ -197,7 +206,7 @@ it (`manifest_files: false`). A projection is a statement about the projected ke
 about nothing else. `ik: []` is refused rather than assigned a meaning, because a
 projection over no keys commits to nothing ([`bundle-objects.md`](bundle-objects.md) §3).
 
-### A2 — An issuer who mints the entire trust chain
+### A2. An issuer who mints the entire trust chain
 
 **Capability.** Generates its own signing key, writes a trust registry authorizing that
 key for whatever issuer identity, asset type and workflow it likes, signs a registry entry
@@ -254,7 +263,7 @@ issuer identifier corresponds to a real-world legal entity; the report says so i
 `issuer_real_world_identity_not_verified_beyond_supplied_trust_registry`
 (`trust_registry.py::verify_registry_entry_trust`).
 
-### A3 — A party who alters a bundle in transit
+### A3. A party who alters a bundle in transit
 
 **Capability.** Full read/write over the bundle and the entry as they move between issuer
 and counterparty. Cannot forge an issuer signature. Can, however, rewrite any unsigned
@@ -298,7 +307,7 @@ same evaluation time, with the same trust registry and trust-root document, by d
 replayability is the point), which means an interceptor's copy is as good as the original.
 Confidentiality of disclosed evidence is entirely outside the protocol.
 
-### A4 — A malicious bundle author attacking the verifier
+### A4. A malicious bundle author attacking the verifier
 
 **Capability.** Authors the archive bytes with no constraint whatsoever. Wants the
 verifier process to read or write outside its extraction directory, to consume unbounded
@@ -328,7 +337,7 @@ calls the verifier ([`bundle-objects.md`](bundle-objects.md) §5). The gates are
 a member that passes them is safe to write into a temporary directory, and is not thereby trusted
 evidence ([`bundle-objects.md`](bundle-objects.md) §5).
 
-### A5 — A party who relies on a verdict for more than it says
+### A5. A party who relies on a verdict for more than it says
 
 **Capability.** No technical capability at all. Reads `PASS`, or exit code 0, and treats it
 as a statement the protocol never made: that an asset is worth what a document says, that
@@ -383,13 +392,14 @@ the registry.
    without a root there is nothing to check either against, but it means the status must be read as
    *not evaluated for authenticity*, never as *signature checked and found acceptable*.
 
-3. The runner branches on three cases ([`trust-root.md`](trust-root.md) §6):
+3. The runner branches on four cases ([`trust-root.md`](trust-root.md) §6):
 
-   | caller supplied roots | root verified | outcome |
+   | caller supplied roots | root authentication | outcome |
    | --- | --- | --- |
-   | no | — | review reason `trust_registry_root_not_pinned` → `REVIEW`, exit 2 |
-   | yes | no | error `trust_registry_root_not_authenticated` → `FAIL`, exit 1 |
-   | yes | yes | no downgrade; `PASS` if everything else holds, exit 0 |
+   | no | none | review reason `trust_registry_root_not_pinned` → `REVIEW`, exit 2 |
+   | yes | stops at a failure row | error `trust_registry_root_not_authenticated` → `FAIL`, exit 1 |
+   | yes | the matched root's window does not hold the evaluation time | review reason `trust_root_outside_validity_window` → `REVIEW`, exit 2 |
+   | yes | `ROOT_SIGNATURE_VALID` | no downgrade; `PASS` if everything else holds and an evaluation time was supplied, exit 0 |
 
    A review reason makes the run `OFFLINE_REVIEW` unless a failure holds, and `authorization`
    is then absent from `checks_established` ([`report-contract.md`](report-contract.md) §3). The
@@ -428,9 +438,9 @@ standing between that chain and exit 0 is the root gate. That is the whole secur
 **What pinning a root does not do.** It authenticates the registry document. It does not
 establish that the root key belongs to any particular organization; that binding is
 whatever process the operator used to obtain the root document, and the protocol has no
-opinion about it. It does not verify a certificate chain: a root here is a bare secp256k1
-public key with a validity window and a status, on a closed field set
-([`trust-root.md`](trust-root.md) §3). Reading roots from the registry they authenticate would be
+opinion about it. It does not verify a certificate chain: a root here is a bare public key
+of a named key type, with a validity window and a status, on a closed field set
+([`trust-root.md`](trust-root.md) §3); in this release only `secp256k1` keys verify. Reading roots from the registry they authenticate would be
 circular and is refused by construction: the document must be a separate file
 ([`trust-root.md`](trust-root.md) §3).
 
@@ -513,7 +523,7 @@ where it was computed is not one.
 
 ---
 
-## 7. The verifier as target — observed outcomes
+## 7. The verifier as target: observed outcomes
 
 Every row below was produced by running the Python reference verifier, which reads archives,
 against a purpose-built hostile input. All are `OFFLINE_FAIL` / exit 1; none produced a
@@ -648,6 +658,14 @@ Additional residual risks not on that list:
 
 - **The `link` check without the `authorization` check does not authenticate the entry.** An
   interceptor who rewrites bundle and entry consistently passes the `link` check.
+- **The receipt digest can confirm guesses about a bundle.** The manifest's `nonce` hides the
+  manifest digest and not the receipt digest: a party that knows or can guess `bundle_id`,
+  `verified_at` and the receipt's other members can test guesses against the entry's
+  `receipt_hash`, and, when the receipt carries the optional `p1_sha256`, guesses of the
+  projection of the canonical input that P1 commits to, a valuation or NAV figure among them. A
+  producer for which this matters gives the bundle a random `bundle_id` it does not disclose, and
+  may leave `p1_sha256` out of the receipt
+  ([`public-private-boundary.md`](public-private-boundary.md) §3).
 - **Transport, storage and disclosure are unaddressed.** No confidentiality, no channel
   binding, no expiry on a disclosed bundle.
 - **The archive limits are fixed constants**, neither raisable nor lowerable.
@@ -728,6 +746,12 @@ with hostile inputs and self-minted
 trust material generated for the purpose. Each row names one run, the input it was given and
 what it produced. Every run that requests `authorization` passes `--evaluation-time
 2026-05-10T00:00:00Z` unless its row says it does not.
+
+`tests/test_threat_model_observations.py` of `loquitur-verify-py` repeats every row of section 7
+and of this section, building the hostile inputs and minting the keys at test time, and fails when
+a row and its run disagree. It reads this document from a checkout of this repository beside it,
+and skips without one.
+
 
 Where a row counts inputs rather than naming one, the number is the number the suite that
 runs them has: a check of this repository compares the hostile-input count with §7's table,
@@ -902,6 +926,17 @@ revoked root `key_id` could rename it to an active one carrying the same key, be
 new key, and two labels of one key make every entry or registry that names either of them
 ambiguous.
 
+**A demo key whose private key is public: `demo-key-1`.** The private key of `demo-key-1`, the
+demo issuer key that the example of `schemas/trust_registry.schema.json` lists as rotated out, is in
+the public history of the `loquitur-schemas` repository. Anyone can sign with it, so a signature
+made with it shows nothing about who made it. It is treated as compromised and is retired: it must
+never be trusted for anything, and no trust registry or trust-root document an operator supplies
+should list it as `active`. The example of the schema, as release 0.1.0 published it, still lists it
+with the status `active`, with a window that ends one second before that example registry takes
+effect, so no evaluation time inside the registry's window finds it in force. A documentation
+release changes no schema, so the example stays so in release 0.1.1; release 0.2 is planned to list
+the key as `revoked`. The example entry is not to be copied into a trust registry.
+
 **What a relying party loses.** A verdict reflects the trust material supplied to the run and
 nothing newer. A compromise that the operator's copy of a trust registry or of the trust-root
 document does not yet record is invisible to the verifier (section 8, item 4), and fetching current
@@ -965,8 +1000,9 @@ loading, canonical bytes, signing messages, instants and member names. That is t
 testing, and its limits are stated here. The two implementations have one author, so a mistake they
 share is not found by comparing them; agreement shows that the text can be implemented the same way
 twice, not that it is right. A generated input exercises only what its generator can produce. The
-references that do not come from the author are the anchors: the examples of RFC 8785, the
-Wycheproof vectors of section 9 and the conformance corpus read against the text.
+references that do not come from the author are the examples of RFC 8785 and the Wycheproof vectors
+of section 9. The conformance corpus is the author's own, read against the text; it is not an
+outside reference.
 
 ## 18. Identifiers shown to people
 

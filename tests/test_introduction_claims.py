@@ -21,6 +21,7 @@ instead, and the published view names no repository that a reader of the copy co
 
 from __future__ import annotations
 
+import hashlib
 import re
 from pathlib import Path
 
@@ -42,9 +43,9 @@ ALLOWED = {
         "  implementation has been done",
     ),
     "audit": (
-        "and no audit of any kind; the maintainer's own testing, carried out\n"
-        "  with the help of AI tools, the conformance corpus included, is internal verification and not an\n"
-        "  audit",
+        "and no audit of any kind;",
+        "the maintainer's own testing, the\n"
+        "  conformance corpus included, is internal verification, not an audit;",
     ),
 }
 
@@ -68,6 +69,29 @@ def _sections(text: str) -> dict[str, str]:
 def _claim_needles() -> list[str]:
     module = tool("check_public_spec_boundary")
     return list(module.CLAIM_DISCIPLINE_SUBSTRINGS) + list(module.DISCLOSURE_SUBSTRINGS)
+
+
+# Names of work that is not published, as the SHA-256 of their lower-case UTF-8 form rather than
+# spelled out. A digest of a short name keeps it out of the text of the test, not from anyone who
+# tries candidate names. The check is the plain substring search it would be with the names spelled
+# out: every window of the text as long as a name is hashed and compared.
+UNPUBLISHED_WORK_SHA256 = {
+    2: {"951a4d36e0a9018b7b895a76402a7b6b22419885cb884dec61bb3b824747dee4"},
+    10: {
+        "9f67d183c9f3c202292c3048aefc3a2501bd8aa03bde2c66f392b5ef6546cafa",
+        "37c906fd395ead03cf949de41398ba444d6951f284bef053d325e24cd332c070",
+    },
+}
+
+
+def _unpublished_work_named(folded: str) -> list[str]:
+    found = []
+    for length, digests in UNPUBLISHED_WORK_SHA256.items():
+        for start in range(len(folded) - length + 1):
+            digest = hashlib.sha256(folded[start : start + length].encode("utf-8")).hexdigest()
+            if digest in digests and digest not in found:
+                found.append(digest)
+    return found
 
 
 def _two_sections() -> dict[str, str]:
@@ -156,11 +180,11 @@ def test_no_section_names_a_repository_or_a_refused_phrase() -> None:
         folded = body.lower()
         found = [needle for needle in needles if needle.lower() in folded]
         assert not found, f"{title} carries {found}"
-        for unpublished in ("C#", "clean-room", "clean room"):
-            assert unpublished.lower() not in folded, f"{title} names {unpublished!r}"
+        named = _unpublished_work_named(folded)
+        assert not named, f"{title} names unpublished work (SHA-256 {named})"
 
 
-def test_implementations_keeps_its_private_text_in_a_status_block() -> None:
+def test_published_implementations_carries_no_private_wording() -> None:
     text = IMPLEMENTATIONS.read_text(encoding="utf-8")
     found = views(text)
     assert STATUS_MARKER not in found["published"]

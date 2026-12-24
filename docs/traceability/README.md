@@ -20,8 +20,9 @@ obligation. A requirement stated in the indicative outside the listed tables bin
 
 A record is covered by the conformance corpus when it names binding runs of the corpus that
 `CONFORMANCE_LOCK.json` pins. A test inside an implementation's own suite does not count as
-a vector. The maintainer's own tests, carried out with the help of AI tools, the corpus included,
-are internal verification and not an audit.
+a vector. The specification, the schemas package, both reference verifiers, their tools and
+their tests were written by the maintainer with the help of AI tools; the maintainer's own
+testing, the conformance corpus included, is internal verification, not an audit.
 
 ## Summary
 

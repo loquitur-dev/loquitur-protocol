@@ -260,8 +260,8 @@ trust registry is one of those; the corpus declares no label of its own.
 
 ## 5. How the reference verifiers are run over the corpus
 
-The verifiers are separate repositories, `loquitur-verify-py` and `loquitur-verify-ts`, published
-after this one. Until they are, the commands of this section cannot be run from this repository
+The verifiers are separate repositories, `loquitur-verify-py` and `loquitur-verify-ts`. Where they
+are not checked out beside this repository, the commands of this section cannot be run from it
 alone; the pinned corpus and its lock can still be checked with the commands of sections 1 and 2.
 
 The corpus's gates run each reference verifier through an adapter, a small program that turns
@@ -364,8 +364,10 @@ binding declaration below.
    under `public_key_hex`; and it does not verify for `tampered_entry`. For
    `vectors/signature_payload_version.json`, the entry stripped of its payload metadata breaks the
    entry's contract, the entry naming a well-formed later payload is an unsupported version, and
-   nothing falls back to another payload. The corpus declares no outcome for a legacy opt-in: the
-   protocol defines no earlier signing payload, and no verifier offers such an opt-in
+   nothing falls back to another payload. For `vectors/anchor-methods.json`, the signing message
+   of every case has the declared digest `signing_payload_sha256` and its signature verifies under
+   `public_key_hex`, whatever its anchor (§4). The corpus declares no outcome for a legacy opt-in:
+   the protocol defines no earlier signing payload, and no verifier offers such an opt-in
    ([`signing-envelope-v2.md`](signing-envelope-v2.md), "Legacy migration policy").
 
 These files are not binding in this corpus:
@@ -493,7 +495,8 @@ def surface(report):
     outcome = report.get("outcome") or {}
     errors = report.get("errors") or []
     gate = next((error for error in errors if error.get("code") == "unsupported_version"), None)
-    registry = report.get("trust_registry")
+    # `trust_registry` is a member of every report (report-contract.md section 5): one that is absent is not null.
+    registry = report.get("trust_registry", "absent")
     return {
         "status": report.get("status"),
         "verdict": report.get("verdict"),
@@ -505,7 +508,7 @@ def surface(report):
         "review_reasons": report.get("review_reasons"),
         "evaluation_time": report.get("evaluation_time"),
         "unsupported_version": None if gate is None else {"object": gate.get("object"), "version": gate.get("version")},
-        "trust_registry": registry if registry is None else {status: registry.get(status) for status in STATUSES},
+        "trust_registry": {status: registry.get(status) for status in STATUSES} if isinstance(registry, dict) else registry,
     }
 
 
@@ -518,7 +521,7 @@ def differences(expected, actual):
     ]
     if "trust_registry" in expected:
         declared, found = expected["trust_registry"], actual["trust_registry"]
-        if declared is None or found is None:
+        if not isinstance(declared, dict) or not isinstance(found, dict):
             # A declared null is compared too: a report that evaluated a registry does not agree with it.
             if declared != found:
                 out.append(f"trust_registry is {found!r}, declared {declared!r}")
@@ -613,8 +616,15 @@ when that command exits with the report's `exit_code`.
 ## 8. Independent conformance oracle
 
 Loquitur conformance is not established by implementation agreement alone.
-The canonical corpus uses independent schema, canonical-JSON and report-invariant
-oracles, then observes Python and TypeScript consumers through black-box adapters.
+The canonical corpus uses schema, canonical-JSON and report-invariant oracles written from the
+specification without reading the implementations they judge: independent in the sense defined
+below, and written by the same maintainer as the implementations. It then observes Python and
+TypeScript consumers through black-box adapters. The oracles, and the remediation baseline below,
+are kept with the corpus source, which is not published: a reader can check the archive and its
+declarations (§1 and §2), not the oracles or the baseline. The word "independent" in the names of
+the profile `independent-conformance-oracle-v1` and of the values of
+`CONFORMANCE_ORACLE_POLICY.json` has the same sense; it does not mean that anyone other than the
+maintainer has reviewed them.
 A comparison of verification reports reads the members [`report-contract.md`](report-contract.md) §2
 makes normative: status, verdict, exit code, `outcome.reason`, the ordered error codes, the checks
 requested and established, the review reasons, the evaluation time and, when the trust registry was

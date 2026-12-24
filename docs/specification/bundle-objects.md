@@ -178,10 +178,13 @@ well-formed identifier of another version, such as `loquitur.bundle.v2`, is an u
 `^[0-9a-f]{64}$`, and any other value is a rejection of the manifest. A producer **MUST** fill it
 with 32 bytes from a cryptographically secure random generator, fresh for every bundle, and
 **MUST NOT** reuse or publish it. Its purpose is hiding, stated in
-[`public-private-boundary.md`](public-private-boundary.md): the manifest digest, and through the
-receipt the receipt digest, are public, and without a secret random member a bundle of low entropy
-whose `bundle_id` is known could be found by trying its possible contents. A verifier checks its
-form only; it cannot check that it is random.
+[`public-private-boundary.md`](public-private-boundary.md): the manifest digest is public, and
+without a secret random member a bundle of low entropy whose `bundle_id` is known could be found by
+trying its possible contents. The nonce hides the manifest digest only. The receipt digest is public
+too, and depends on the nonce only through the manifest digest, so it does not hide what else the
+receipt commits to, `p1_sha256` included when the receipt carries it
+([`public-private-boundary.md`](public-private-boundary.md) §3). A verifier checks its form only; it
+cannot check that it is random.
 
 A `bundle_id` that is not a string, or that is made only of code points in W, is a rejection in
 its own right; it is the manifest's free string. `bundle_id` is called
@@ -196,7 +199,7 @@ member's raw bytes in the self-describing form `sha256:<64 lowercase hex>`
 - A `files` map with no member makes the manifest's file check `false`: a manifest that
   declares nothing commits to nothing, and the run fails its manifest layer. This is a rule of
   its own, and not a consequence of §1: it holds whatever the bundle carries, including a
-  bundle that carries only the six structural names. Such a manifest is not malformed (its shape is
+  bundle that carries only the five structural names. Such a manifest is not malformed (its shape is
   a valid one), and it does not hold vacuously either.
 - An undeclared member does not make the file check `false`; it yields `OFFLINE_REVIEW` under
   §1, whatever the size of the map. The two rules answer different questions: the file check

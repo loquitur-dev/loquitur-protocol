@@ -14,8 +14,8 @@
     "cryptographic capability matrix",
     "verification vocabulary contract"
   ],
-  "protocol_release_id": "loquitur-protocol-0.1.0",
-  "release_posture": "controlled public preview with independent blocking conformance oracle, signing envelope v2, secp256k1-only capabilities and closed verification vocabularies; no known consumer disagreements remain, and an unexpected one fails the release closed",
+  "protocol_release_id": "loquitur-protocol-0.1.1",
+  "release_posture": "controlled public preview with a blocking conformance oracle written from the specification, without reading the implementations, by the same maintainer (conformance-testing.md section 8), signing envelope v2, secp256k1-only capabilities and closed verification vocabularies; no known consumer disagreements remain, and an unexpected one fails the release closed",
   "release_set_id": "loquitur-release-set-0.1.0",
   "repo": "loquitur-protocol",
   "status": "public-specification-preview"

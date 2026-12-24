@@ -11,8 +11,8 @@ the schemas' `enum` cannot express.
 > **Non-normative note on citations.** The one citation of the form `<module>.py::<name>` in
 > this document names the module docstring of `src/loquitur/verify/narrative.py` in
 > `loquitur-verify-py`, the reference implementation, which is a separate repository and not part
-> of this one. It resolves in release `0.1.0` of `loquitur-verify-py`, once that repository is
-> published, and names no line, and this repository's tests check it against the source of a
+> of this one. It resolves in release `0.1.1` of `loquitur-verify-py` and names no line, and this
+> repository's tests check it against the source of a
 > `loquitur-verify-py` checkout placed beside it, and that checkout's version against the release
 > named here. The citation is evidence, not part of the protocol.
 
@@ -56,7 +56,7 @@ Vocabulary `loquitur.reason_codes.v1`, catalog version `2.0.0`: **57 codes acros
 | `vocabulary` | 2 | 0 | 0 | 1 | 1 |
 | **Total** | **57** | **5** | **12** | **21** | **19** |
 
-### 2.1 `integrity` — 12 codes
+### 2.1 `integrity`: 12 codes
 
 | Code | Severity |
 | --- | --- |
@@ -73,14 +73,14 @@ Vocabulary `loquitur.reason_codes.v1`, catalog version `2.0.0`: **57 codes acros
 | `INTEGRITY_OFFLINE_SCHEMA_INVALID` | `fail` |
 | `INTEGRITY_OK` | `info` |
 
-### 2.2 `coverage` — 2 codes
+### 2.2 `coverage`: 2 codes
 
 | Code | Severity |
 | --- | --- |
 | `REQUIRED_CLAIMS_PRESENT` | `info` |
 | `UNSUPPORTED_KEY_CLAIM` | `review` |
 
-### 2.3 `freshness` — 6 codes
+### 2.3 `freshness`: 6 codes
 
 | Code | Severity |
 | --- | --- |
@@ -91,13 +91,13 @@ Vocabulary `loquitur.reason_codes.v1`, catalog version `2.0.0`: **57 codes acros
 | `MARK_STALE` | `warn` |
 | `P1_TIMESTAMP_OUT_OF_WINDOW` | `warn` |
 
-### 2.4 `conflict` — 1 code
+### 2.4 `conflict`: 1 code
 
 | Code | Severity |
 | --- | --- |
 | `CONFLICTING_EVIDENCE_DETECTED` | `review` |
 
-### 2.5 `policy` — 5 codes
+### 2.5 `policy`: 5 codes
 
 | Code | Severity |
 | --- | --- |
@@ -107,13 +107,13 @@ Vocabulary `loquitur.reason_codes.v1`, catalog version `2.0.0`: **57 codes acros
 | `NEEDS_REVIEW` | `review` |
 | `POLICY_BUNDLE_EXTRA_FILES` | `warn` |
 
-### 2.6 `evidence` — 1 code
+### 2.6 `evidence`: 1 code
 
 | Code | Severity |
 | --- | --- |
 | `REQUIRED_EVIDENCE_PRESENT` | `info` |
 
-### 2.7 `offline` — 12 codes
+### 2.7 `offline`: 12 codes
 
 | Code | Severity |
 | --- | --- |
@@ -130,17 +130,17 @@ Vocabulary `loquitur.reason_codes.v1`, catalog version `2.0.0`: **57 codes acros
 | `OFFLINE_REPLAY_SKIPPED` | `review` |
 | `OFFLINE_REPLAY_WARN` | `warn` |
 
-### 2.8 `anchoring` — reserved
+### 2.8 `anchoring`: reserved
 
 The category name is reserved. It holds no code in this version (section 3).
 
-### 2.9 `materiality` — 1 code
+### 2.9 `materiality`: 1 code
 
 | Code | Severity |
 | --- | --- |
 | `MATERIAL_CHANGE_DETECTED` | `warn` |
 
-### 2.10 `valuation_crosscheck` — 4 codes
+### 2.10 `valuation_crosscheck`: 4 codes
 
 | Code | Severity |
 | --- | --- |
@@ -149,7 +149,7 @@ The category name is reserved. It holds no code in this version (section 3).
 | `MARK_OFFSET_FROM_MIDPOINT` | `warn` |
 | `MARK_OUTSIDE_RANGE` | `warn` |
 
-### 2.11 `authorization` — 11 codes
+### 2.11 `authorization`: 11 codes
 
 | Code | Severity |
 | --- | --- |
@@ -165,7 +165,7 @@ The category name is reserved. It holds no code in this version (section 3).
 | `AUTHORIZATION_TRUST_REGISTRY_AMBIGUOUS_KEY` | `fail` |
 | `AUTHORIZATION_VERIFIED` | `info` |
 
-### 2.12 `vocabulary` — 2 codes
+### 2.12 `vocabulary`: 2 codes
 
 | Code | Severity |
 | --- | --- |
@@ -193,14 +193,19 @@ defined.
   [`verification-vocabularies.md`](verification-vocabularies.md) states for an unrecognized
   verification status or registry verdict, and it exists for the same reason: the failure mode being
   closed off is an outcome that means "something is wrong and I will not say what".
-- Adding, removing or reinterpreting a code is a coordinated protocol change: a new catalog
-  version, both schema enums updated together, and new conformance vectors. Adding or removing a
-  code also mints a new vocabulary identifier (`loquitur.reason_codes.v2`, say), because the
-  identifier names the set of codes and not a number of revisions. A verifier that does not hold
-  that identifier answers `UNSUPPORTED_VERSION`, exit code `4`
-  ([`report-contract.md`](report-contract.md) §5.5), and not `FAIL`. The vocabulary
-  pin on each object is what lets a consumer detect that it is reading an object produced
-  against a vocabulary it does not hold.
+- Adding, removing or reinterpreting a code is a coordinated protocol change: a new catalog version,
+  the three schema enums updated together, and new conformance vectors. Adding or removing a code
+  also mints a new vocabulary identifier (`loquitur.reason_codes.v2`, say), because the identifier
+  names the set of codes and not a number of revisions. A verifier that does not hold that
+  identifier answers `UNSUPPORTED_VERSION`, exit code `4`
+  ([`report-contract.md`](report-contract.md) §5.5), and not `FAIL`. The vocabulary pin on each
+  object is what lets a consumer detect that it is reading an object produced against a vocabulary
+  it does not hold.
+
+> **Non-normative note.** Before the first publication, two change proposals changed the set of
+> `loquitur.reason_codes.v1` without a new identifier: `LCP-0001` added the `authorization` codes,
+> and `LCP-0009` added the `vocabulary` codes and removed the six chain codes.
+> [`docs/change-proposals.md`](../change-proposals.md) records both and why.
 
 Three version notions meet here, and none stands for another:
 
@@ -293,7 +298,7 @@ alone is an assertion that cannot be supported.
 
 Together these make a substance-free `PASS` unrepresentable. The property holds only when
 every component holds both halves: a renderer that printed a `PASS` the schema rejects would
-disagree with the schema about the guarantee. The reference renderer refuses an empty code list,
+disagree with the schema about the property. The reference renderer refuses an empty code list,
 any code outside its catalog and a verdict outside the closed four, on the entry point that
 takes a verdict together with a reason-code list.
 
@@ -408,6 +413,19 @@ The register carries three codes for files a bundle carries without declaring th
 own policy, in an object it publishes. A verifier has one behavior for an undeclared member,
 with no lenient or strict mode: it reports the member and the run yields `OFFLINE_REVIEW`
 ([`bundle-objects.md`](bundle-objects.md) §1). A verifier's report cites no catalog code
+([`report-contract.md`](report-contract.md) §5.1).
+
+Three pairs of codes describe nearly the same condition: `OFFLINE_MANIFEST_MISSING` and
+`COMPLETENESS_OFFLINE_MISSING_MANIFEST`, `OFFLINE_MATERIAL_MISSING` and
+`COMPLETENESS_OFFLINE_MATERIAL_MISSING`, `OFFLINE_CANONICAL_INPUT_MISSING` and
+`COMPLETENESS_OFFLINE_MISSING_CANONICAL_INPUT`. This version keeps each pair as two codes and
+states no difference between them.
+
+`OFFLINE_MANIFEST_MISSING` and `COMPLETENESS_OFFLINE_MISSING_MANIFEST` carry the severity
+`review` in the catalog of this version, as vocabulary a producer cites. A verifier does not reach
+`REVIEW` for a missing manifest: it refuses a bundle with no `manifest.json` as a whole, with the
+error `bundle_root_invalid` and the status `OFFLINE_FAIL`
+([`report-contract.md`](report-contract.md) §5.3), and its report cites no catalog code
 ([`report-contract.md`](report-contract.md) §5.1).
 
 ## 9. Why `authorization` is a category of its own

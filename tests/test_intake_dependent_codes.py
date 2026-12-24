@@ -134,7 +134,7 @@ def test_the_rule_reads_the_documents_and_the_places_it_covers() -> None:
     assert ("docs/specification/document-contracts.md", "12. The verifier's own inputs") in places, places
     assert (
         "docs/specification/threat-model.md",
-        "7. The verifier as target — observed outcomes",
+        "7. The verifier as target: observed outcomes",
     ) in places, places
     # Both codes are reached, so neither half of the pair can drop out of the sweep unnoticed.
     named = {code for _, _, body in carrying for code in INTAKE_DEPENDENT.findall(body)}
