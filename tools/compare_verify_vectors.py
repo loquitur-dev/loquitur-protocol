@@ -40,7 +40,8 @@ def surface(report):
     outcome = report.get("outcome") or {}
     errors = report.get("errors") or []
     gate = next((error for error in errors if error.get("code") == "unsupported_version"), None)
-    registry = report.get("trust_registry")
+    # `trust_registry` is a member of every report (report-contract.md section 5): one that is absent is not null.
+    registry = report.get("trust_registry", "absent")
     return {
         "status": report.get("status"),
         "verdict": report.get("verdict"),
@@ -52,7 +53,7 @@ def surface(report):
         "review_reasons": report.get("review_reasons"),
         "evaluation_time": report.get("evaluation_time"),
         "unsupported_version": None if gate is None else {"object": gate.get("object"), "version": gate.get("version")},
-        "trust_registry": registry if registry is None else {status: registry.get(status) for status in STATUSES},
+        "trust_registry": {status: registry.get(status) for status in STATUSES} if isinstance(registry, dict) else registry,
     }
 
 
@@ -65,7 +66,7 @@ def differences(expected, actual):
     ]
     if "trust_registry" in expected:
         declared, found = expected["trust_registry"], actual["trust_registry"]
-        if declared is None or found is None:
+        if not isinstance(declared, dict) or not isinstance(found, dict):
             # A declared null is compared too: a report that evaluated a registry does not agree with it.
             if declared != found:
                 out.append(f"trust_registry is {found!r}, declared {declared!r}")

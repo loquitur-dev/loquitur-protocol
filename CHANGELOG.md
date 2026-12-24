@@ -152,6 +152,9 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   should give the bundle a random `bundle_id` it does not disclose, and may leave `p1_sha256` out
   of the receipt. The earlier text said the nonce makes the digests reveal nothing about the
   bundle. `threat-model.md` §9 and `docs/preview-limitations.md` list the limit; no rule changes.
+- `conformance-testing.md` §7: the comparison script counts a report with no `trust_registry`
+  member as a disagreement with a declared `trust_registry` of `null`, as §6 item 1 says. It took
+  the two for the same.
 - `conformance-testing.md` §6: the conformance condition names `vectors/anchor-methods.json`,
   which §4 marks binding: the signing message of every case has the declared digest and its
   signature verifies under `public_key_hex`. The earlier list of §6 left the file out.
