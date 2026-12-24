@@ -167,3 +167,5 @@ These correct the text of release 0.1.0.
   earlier sentence said that a link that could not be evaluated is `REVIEW`. The review reasons
   §2 names are among the fourteen of `report-contract.md` §3.3; the earlier sentence introduced
   them as the whole list.
+- `bundle-objects.md` §2: the rule on an empty `files` map speaks of a bundle that carries only
+  the five structural names §1 lists. The earlier sentence said six.
