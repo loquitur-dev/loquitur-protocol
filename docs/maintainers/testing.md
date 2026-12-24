@@ -98,3 +98,17 @@ branch a pull request targets.
 action pins, the permissions of each job, what the attesting job runs, and the draft flag, and runs
 `tools/release_files.py` to build the release files into a temporary directory.
 [`releasing.md`](releasing.md) says what the workflow does.
+
+## Dependency advisories
+
+The `dependency-audit` job of `ci.yml` runs `pip-audit` (pinned) over `requirements-dev.txt` and fails on any
+known advisory. It reads the free PyPI and OSV advisory databases; no account or paid service is
+involved. To run it locally:
+
+```bash
+python -m pip install pip-audit==2.10.1
+pip-audit --strict -r requirements-dev.txt
+```
+
+The job runs on a push, on a pull request and before a release, not on a schedule, so an advisory
+published after a run is found by the next one.
