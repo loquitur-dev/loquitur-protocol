@@ -210,3 +210,17 @@ def test_the_preview_limitations_list_the_known_protocol_limits() -> None:
     ):
         assert heading in section, heading
     assert "**Revocation reaches a label, not a key.**" not in section
+
+
+def test_the_preview_limitations_list_the_known_costs_of_the_reference_verifiers() -> None:
+    """The costs within the input bounds that the threat model leaves without a ceiling are named."""
+    page = " ".join((ROOT / "docs" / "preview-limitations.md").read_text(encoding="utf-8").split())
+    section = page[page.index("## Known limitations of the reference verifiers in release 0.1") :]
+    for heading in (
+        "**A hostile manifest costs much memory and time.**",
+        "**The TypeScript verifier can stop without a report.**",
+        "**A registry entry and a trust registry have no size bound.**",
+    ):
+        assert heading in section, heading
+    threat = " ".join(_text("threat-model.md").split())
+    assert "There is no wall-clock or memory ceiling on the verification itself beyond those input bounds." in threat

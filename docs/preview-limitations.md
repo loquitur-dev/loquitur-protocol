@@ -68,3 +68,32 @@ Each of these is stated where its rule is, with what an operator can do about it
 - **A report does not name its trust material.** No normative report member identifies the trust
   registry, the root that authenticated it or the trust-root document a run used. Operators should
   keep a record of that material with each report. See [`report-contract.md`](specification/report-contract.md) section 2.
+
+## Known limitations of the reference verifiers in release 0.1
+
+The specification sets no wall-clock or memory ceiling on a verification beyond its input bounds
+([`threat-model.md`](specification/threat-model.md) section 4 and
+[`bundle-objects.md`](specification/bundle-objects.md) section 5). Within those bounds, the two
+reference verifiers of release 0.1 have these known costs. None of them gives a `PASS`: a run that
+completes ends in `OFFLINE_FAIL`. The figures are measurements made on one machine before release
+0.1.1, given for scale.
+
+- **A hostile manifest costs much memory and time.** A `manifest.json` within the 20 MiB member
+  bound can declare tens of thousands of deeply nested member names. Both verifiers check those
+  names for conflicts by keeping every directory each name implies, so memory and time grow with
+  the number and the depth of the names. A manifest of about 61,000 names nested 125 levels deep
+  took about 3 GB and over a minute of processor time in the TypeScript verifier; a 6 MB manifest
+  in a 68 KB archive took about 1.7 GB and 30 seconds in the Python verifier.
+- **The TypeScript verifier can stop without a report.** Where the Node.js heap is limited to about
+  2 GB, such a manifest exhausts it: Node.js ends the process with a fatal out-of-memory error and
+  writes no report, and the calling code cannot catch it. With a heap of 3 GB or more the same runs
+  end with a report.
+- **A registry entry and a trust registry have no size bound.** The 20 MiB bound applies to bundle
+  members only. Neither verifier bounds the size of the registry entry or the trust registry it is
+  given before reading and parsing it, and the cost grows with the file: a 30 MB registry entry
+  took about 900 MB and a minute of processor time in the Python verifier, and up to about 3 GB in
+  the TypeScript verifier.
+
+An operator who verifies material from a party it does not trust can run the verifier in a process
+whose memory and time it limits, treat a process that ends without a report as a failed run, and
+bound the size of the registry entry and the trust registry before passing them.
