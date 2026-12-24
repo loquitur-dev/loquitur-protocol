@@ -165,6 +165,11 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
   the five structural names §1 lists. The earlier sentence said six.
 
 ### Added
+- `docs/preview-limitations.md`, "Known limitations of the reference verifiers in release 0.1":
+  within the input bounds, a hostile manifest that declares many deeply nested names costs both
+  verifiers much memory and time, the TypeScript verifier can stop without a report where the
+  Node.js heap is about 2 GB, and neither verifier bounds the size of a registry entry or a trust
+  registry; what an operator can do about it.
 - `README.md`: a section "How this project is built", the same in the four repositories.
 - `README.md`: the license section says that Apache-2.0 includes a patent license, that a
   recipient who chooses MIT does not receive it, and that the project makes no other patent
