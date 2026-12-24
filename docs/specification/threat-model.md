@@ -106,13 +106,14 @@ over.
 review reason holds ([`report-contract.md`](report-contract.md) §3.1 and §3.3). It can hold when
 every requested check was established: an entry that commits the verdict `WARN` or `REVIEW` leaves
 the `link` check established and still gives a review reason
-([`report-contract.md`](report-contract.md) §3.2). The review reasons are: canonical input absent
+([`report-contract.md`](report-contract.md) §3.2). The review reasons include: canonical input absent
 so the input-hash link cannot be rebuilt
 ([`bundle-objects.md`](bundle-objects.md) §6), bundle members present that the manifest never
 declared ([`bundle-objects.md`](bundle-objects.md) §1), a registry entry whose committed verdict is
 `WARN` or `REVIEW` ([`registry-link.md`](registry-link.md) §6), no evaluation time, or no pinned
-trust root ([`trust-root.md`](trust-root.md) §2). The report lists each reason that holds in
-`review_reasons` ([`report-contract.md`](report-contract.md) §3.3). A consumer that treats `REVIEW`
+trust root ([`trust-root.md`](trust-root.md) §2). The closed list of fourteen is in
+[`report-contract.md`](report-contract.md) §3.3, and the report lists each reason that holds in
+`review_reasons`. A consumer that treats `REVIEW`
 as success has taken on the risk the verifier explicitly refused to absorb. The CLI's
 `--accept-review` option does that for the reasons the operator names, and only for them; section 10
 says what follows from using it.
@@ -169,8 +170,11 @@ is a failure, not a pass ([`registry-link.md`](registry-link.md) §3 and §5). W
 envelope binds `bundle_id`, `bundle_manifest_sha256` and `p1_sha256`, all three of which are
 required members of a conformant envelope, so an envelope that binds nothing is a shape failure
 rather than a clean report ([`bundle-objects.md`](bundle-objects.md) §4). Each of the three links
-must have been *evaluated and held*; a link that could not be evaluated leaves the envelope
-unverifiable, which is `REVIEW` ([`bundle-objects.md`](bundle-objects.md) §4 and §6). A link claim
+must have been *evaluated and held*. A link to a manifest or P1 that failed is `false`, and an
+envelope present without its sidecar, or a sidecar without its envelope, evaluates no link and
+fails the run, which is `FAIL`; only a bundle that carries neither the envelope nor its sidecar
+leaves the links unevaluated with `REVIEW` (`envelope_not_provided`,
+[`bundle-objects.md`](bundle-objects.md) §4 and §6). A link claim
 that is present but malformed fails the link it claims to make, rather than being skipped
 ([`bundle-objects.md`](bundle-objects.md) §4). The expected `bundle_id` is never derived from the
 filesystem, because for a ZIP the extracted root name is a string the counterparty wrote

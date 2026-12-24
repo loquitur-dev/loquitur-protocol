@@ -155,6 +155,12 @@ None changes a rule, a schema, the reason-code catalog, a vocabulary, the corpus
 - `conformance-testing.md` §6: the conformance condition names `vectors/anchor-methods.json`,
   which §4 marks binding: the signing message of every case has the declared digest and its
   signature verifies under `public_key_hex`. The earlier list of §6 left the file out.
+- `threat-model.md` §2 and §4, adversary A1: a link to a manifest or P1 that failed is `false`,
+  and an envelope present without its sidecar, or a sidecar without its envelope, fails the run;
+  only a bundle that carries neither is `REVIEW`, as `bundle-objects.md` §4 and §6 state. The
+  earlier sentence said that a link that could not be evaluated is `REVIEW`. The review reasons
+  §2 names are among the fourteen of `report-contract.md` §3.3; the earlier sentence introduced
+  them as the whole list.
 
 ### Added
 - `README.md`: a section "How this project is built", the same in the four repositories.
