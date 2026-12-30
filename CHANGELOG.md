@@ -4,7 +4,7 @@ All notable changes to `loquitur-protocol` are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project targets [semantic versioning](https://semver.org/spec/v2.0.0.html) once the public API stabilizes.
 
-## [0.1.1]
+## [0.1.1] - 2026-12-31
 
 A documentation release of the 0.1 preview. It corrects and adds text, and adds release and
 repository checks; it changes no rule, schema, reason-code catalog, vocabulary, corpus, vector
